@@ -1,0 +1,3052 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ff5a0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Desk Buddy"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="icon-180.png"><title>Desk Buddy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Silkscreen:wght@400;700&family=VT323&display=swap">
+<style>
+:root{--mat:#ffe6d1;--card:rgba(255,255,255,.66);--ink:#2a1650;--mute:#75659a;--line:rgba(110,70,200,.2);--pop:#ff6a00;--oled:#5df2d6;--ok:#12a574;--warn:#c27200;--dev:#2a1650;--dev2:#3d2878;--glow:rgba(255,106,0,.3);--dots:rgba(255,106,0,.26);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mat:#0e0a22;--card:rgba(34,26,74,.62);--ink:#f3efff;--mute:#a9a2cf;--line:rgba(160,140,255,.24);--pop:#ff7a1a;--ok:#3ce8b0;--warn:#ffb13a;--dev:#2b2060;--dev2:#3b2d82;--glow:rgba(255,122,26,.3);--dots:rgba(140,120,255,.2)}}
+:root[data-theme="dark"]{--mat:#0e0a22;--card:rgba(34,26,74,.62);--ink:#f3efff;--mute:#a9a2cf;--line:rgba(160,140,255,.24);--pop:#ff7a1a;--ok:#3ce8b0;--warn:#ffb13a;--dev:#2b2060;--dev2:#3b2d82;--glow:rgba(255,122,26,.3);--dots:rgba(140,120,255,.2)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(var(--dots) 1.5px,transparent 1.6px) 0 0/22px 22px,radial-gradient(520px 280px at 50% -40px,var(--glow),transparent),var(--mat);background-attachment:fixed;color:var(--ink);font:400 15px/1.45 "Sora",system-ui,sans-serif}
+#root{max-width:460px;margin:0 auto;padding:12px 14px 120px}
+h1{font-size:25px;font-weight:800;margin:0;letter-spacing:-.03em}h2{font-size:16px;margin:16px 0 6px;font-weight:600}b{font-weight:600}
+p{margin:4px 0;color:var(--mute);font-size:13.5px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:5px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mute);flex:none}.dot.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}.dot.try{background:var(--warn)}
+.card,.tile{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:14px;margin-top:12px}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.bento .tile{margin:0}.span2{grid-column:span 2}.hero{box-shadow:0 0 46px var(--glow)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+button,.btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:14px;cursor:pointer}
+button.pri{background:var(--pop);border-color:var(--pop);color:var(--onpop,#fff);box-shadow:0 0 16px var(--glow)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+input[type=text],input[type=password]{font:inherit;width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+input[type=range]{accent-color:var(--pop)}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;transition:width .25s;border-radius:9px}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:2px;font-size:12px;box-shadow:none}
+.ic .c{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:var(--card)}
+.ic.on .c{background:var(--pop);color:var(--onpop,#fff);border-color:var(--pop);box-shadow:0 0 20px var(--glow)}
+.stage{perspective:900px;height:340px;display:grid;place-items:center;touch-action:none;cursor:grab;user-select:none}
+.dev{width:230px;height:310px;position:relative;transform-style:preserve-3d;transition:transform .5s}.dev.drag{transition:none}
+.face,.slab{position:absolute;inset:0;border-radius:24px;background:var(--dev)}.slab{background:var(--dev2)}
+.face{backface-visibility:hidden;box-shadow:0 18px 34px rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(255,255,255,.12);padding:16px}
+.front{transform:translateZ(11px)}.backf{transform:rotateY(180deg) translateZ(11px)}
+.oled{background:#000;border-radius:10px;border:3px solid #0d0a1c;height:102px;padding:8px 10px;font:22px/1.05 "VT323",monospace;color:var(--oled);overflow:hidden;text-shadow:0 0 6px rgba(93,242,214,.6)}
+.btns{display:flex;gap:10px;margin-top:16px;justify-content:center}
+.pb{width:40px;height:26px;border-radius:8px;border:0;background:#e8e2ff;box-shadow:0 4px 0 #8f86b8;padding:0;transition:.08s}.pb.on{transform:translateY(4px);box-shadow:0 0 0 #8f86b8;background:var(--pop)}
+.lower{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding:0 6px}
+.knob{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a79fd0);position:relative}.knob:after{content:"";position:absolute;left:50%;top:6px;width:4px;height:20px;margin-left:-2px;background:var(--pop);border-radius:3px}
+.screws{display:flex;gap:16px}.scr{width:30px;height:30px;border-radius:50%;border:0;padding:0;background:repeating-conic-gradient(#d9b25e 0 20deg,#8a6a2a 20deg 40deg);box-shadow:0 0 0 3px #0003}.scr.on{box-shadow:0 0 0 4px var(--oled),0 0 14px var(--oled)}
+.hatch{border:2px dashed rgba(255,255,255,.3);background:#0003;border-radius:14px;height:100%;padding:12px;color:#e3defa;font-size:13px}
+.pads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pad{height:34px;border-radius:8px;background:#d9b25e;color:#2a1650;border:0;padding:0;font-size:13px}.pad.sel{outline:3px solid var(--oled)}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(432px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:30px;padding:6px 6px 8px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;border:0;background:none;padding:6px 0;color:var(--mute);border-radius:14px}
+.nav button.act{color:var(--pop)}.nav .mid{background:var(--pop);color:var(--onpop,#fff);width:60px;height:60px;border-radius:50%;margin:-30px auto 0;justify-content:center;box-shadow:0 0 24px var(--glow)}
+.seg{display:flex;gap:6px;margin-top:12px}.seg button{flex:1}.seg button.act{background:var(--pop);border-color:var(--pop);color:var(--onpop,#fff)}
+.log{background:#090620;color:#a6f5e0;border-radius:12px;padding:10px;font:18px/1.1 "VT323",monospace;max-height:150px;overflow:auto;margin-top:8px}
+.msg{padding:9px 12px;border-radius:16px;margin:6px 0;max-width:86%;font-size:14px}.me{background:var(--pop);color:var(--onpop,#fff);margin-left:auto}.bot{background:color-mix(in srgb,var(--ink) 10%,var(--card));color:var(--ink);border:1px solid var(--line)}
+.soon{opacity:.72;border-style:dashed}
+.step{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.step:first-of-type{border-top:0}
+@media (prefers-reduced-motion:reduce){.dev,.bar i{transition:none}}
+button{box-shadow:0 0 10px color-mix(in srgb,var(--pop) 24%,transparent)}.nav button{box-shadow:none}
+textarea{font:inherit;width:100%;min-height:78px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);resize:vertical}
+select{font:inherit;width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.sw{width:36px;height:36px;border-radius:50%;padding:0;border:2px solid var(--line)}.sw.on{outline:3px solid var(--ink);outline-offset:2px}
+.splash{position:fixed;inset:0;z-index:50;background:#05030f;color:#fff;display:grid;place-content:center;justify-items:center;gap:16px}
+.splash p{color:#b8b3d6;min-height:20px}.splash button{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25);box-shadow:none}
+.bot{width:220px;padding:34px 20px 22px;border-radius:46px;background:#120d2e;border:2px solid rgba(255,255,255,.12);display:grid;gap:22px;justify-items:center;position:relative;margin-top:22px;animation:bob 2.4s ease-in-out infinite}
+.ant{position:absolute;top:-24px;left:50%;width:4px;height:24px;margin-left:-2px;background:#4a4275}.ant:after{content:"";position:absolute;top:-12px;left:-7px;width:18px;height:18px;border-radius:50%;background:var(--eye);box-shadow:0 0 14px var(--eye);animation:ping 1s infinite}
+.eyes{display:flex;gap:24px;transition:transform .35s}
+.eye{width:62px;height:70px;border-radius:20px;background:var(--eye);box-shadow:0 0 24px var(--eye),0 0 60px color-mix(in srgb,var(--eye) 50%,transparent);position:relative;overflow:hidden;transition:transform .18s,border-radius .25s}
+.lid{position:absolute;left:0;right:0;top:0;height:0;background:#120d2e;transition:height .3s}
+.cheek{position:absolute;left:-20%;bottom:-38%;width:140%;height:70%;border-radius:50%;background:#120d2e;transform:translateY(105%);transition:transform .3s}
+.eyes.look-l{transform:translateX(-16px)}.eyes.look-r{transform:translateX(16px)}
+.eyes.blink .eye{transform:scaleY(.08)}.eyes.wink .eye.r{transform:scaleY(.08)}
+.eyes.happy .cheek{transform:none}.eyes.sleepy .lid{height:58%}
+.eyes.wow .eye{transform:scale(1.15);border-radius:50%}
+.eyes.love .eye{clip-path:path('M31 68C-8 42 2 4 31 24C60 4 70 42 31 68Z');box-shadow:none;animation:beat .5s infinite}
+.mouth{display:flex;gap:5px}.mouth i{width:18px;height:10px;border-radius:4px;background:rgba(255,255,255,.14);transition:background .2s}.mouth i.on{background:var(--eye);box-shadow:0 0 8px var(--eye)}
+@keyframes bob{50%{transform:translateY(-6px)}}@keyframes ping{50%{opacity:.35}}@keyframes beat{50%{transform:scale(1.12)}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+input[type=color].sw{padding:0;border-radius:50%;background:none}details summary{cursor:pointer;font-weight:600;margin-top:6px}details ol{padding-left:20px;margin:8px 0;font-size:14px}details li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){.bot,.ant:after,.eye{animation:none;transition:none}}
+.stage2{perspective:1000px;height:300px;display:grid;place-items:center;touch-action:none;cursor:grab;user-select:none}
+.bx{--W:290px;--H:168px;--D:52px;width:var(--W);height:var(--H);position:relative;transform-style:preserve-3d;transition:transform .6s}.bx.drag{transition:none}
+.fc{position:absolute;background:var(--shell);border:7px solid var(--bump,#17141f);border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),inset 0 -14px 24px rgba(0,0,0,.14)}
+.fr{inset:0;transform:translateZ(calc(var(--D)/2))}.bk{inset:0;transform:rotateY(180deg) translateZ(calc(var(--D)/2))}
+.rt{width:var(--D);height:var(--H);left:calc((var(--W) - var(--D))/2);transform:rotateY(90deg) translateZ(calc(var(--W)/2))}
+.lf{width:var(--D);height:var(--H);left:calc((var(--W) - var(--D))/2);transform:rotateY(-90deg) translateZ(calc(var(--W)/2))}
+.tp{width:var(--W);height:var(--D);top:calc((var(--H) - var(--D))/2);transform:rotateX(90deg) translateZ(calc(var(--H)/2))}
+.bt{width:var(--W);height:var(--D);top:calc((var(--H) - var(--D))/2);transform:rotateX(-90deg) translateZ(calc(var(--H)/2))}
+.scr{position:absolute;left:12px;top:14px;width:196px;height:116px;background:#050308;border:5px solid #17141f;border-radius:12px;overflow:hidden}
+.br{position:absolute;width:12px;height:12px;border:2px solid #dfe8ff}.br.tl{top:8px;left:8px;border-right:0;border-bottom:0}.br.tr{top:8px;right:8px;border-left:0;border-bottom:0}.br.bl{bottom:8px;left:8px;border-right:0;border-top:0}.br.bb{bottom:8px;right:8px;border-left:0;border-top:0}
+.ey{display:flex;gap:30px;justify-content:center;align-items:center;height:100%;padding-bottom:10px;animation:elook 7s infinite ease-in-out}
+.e{width:40px;height:40px;border-radius:11px;background:var(--eye);box-shadow:0 0 18px var(--eye);position:relative;animation:eblink 7s infinite}.e:after{content:"";position:absolute;inset:15px;background:#fff}
+.ey.wow .e{animation:none;transform:scale(1.22)}
+.cap{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:16px "VT323",monospace;color:var(--eye)}
+.lbl{position:absolute;right:12px;bottom:10px;font:22px "VT323",monospace;color:#17141f;opacity:.7}
+.spk{position:absolute;left:20px;top:22px;width:96px;height:96px;border-radius:14px;background:repeating-linear-gradient(135deg,#17141f 0 10px,transparent 10px 24px)}
+.mic{position:absolute;left:44px;bottom:14px;width:10px;height:10px;border-radius:50%;background:#17141f}
+.pnl{position:absolute;right:12px;top:14px;width:118px;height:126px;background:#1b1823;border:3px solid #0e0c14;border-radius:12px}
+.sc{position:absolute;left:8px;width:12px;height:12px;border-radius:50%;border:0;padding:0;background:#9aa0ad;box-shadow:none}.sc.t{top:8px}.sc.b{bottom:8px}.sc.on{background:var(--eye);box-shadow:0 0 10px var(--eye)}
+.sd{position:absolute;left:9px;top:8px;width:20px;height:26px;background:#0e0c14;border-radius:3px}
+.led{position:absolute;left:14px;top:44px;width:10px;height:10px;border-radius:50%;background:#46a8ff;box-shadow:0 0 12px #46a8ff;animation:ping 1.6s infinite}
+.usb{position:absolute;left:7px;top:60px;width:24px;height:34px;border-radius:12px;background:#0e0c14;border:2px solid #9aa0ad}
+.gp4{position:absolute;left:9px;top:98px;width:20px;height:52px;background:#0e0c14;border-radius:4px;display:grid;align-content:space-around;justify-items:center}.gp4 i{width:7px;height:7px;border-radius:50%;border:2px solid #d9b25e}
+.pins{position:absolute;left:9px;top:14px;width:20px;height:126px;background:#0e0c14;border-radius:5px;display:grid;align-content:space-around;justify-items:center}
+.pn{width:12px;height:12px;border-radius:50%;border:3px solid #d9b25e;background:#0e0c14;padding:0;box-shadow:none}.pn.sel{border-color:var(--eye);box-shadow:0 0 8px var(--eye)}
+.kb{position:absolute;left:12px;top:3px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a4552,#17141f);border:2px solid #0e0c14}.kb:after{content:"";position:absolute;left:50%;top:2px;width:3px;height:10px;margin-left:-1.5px;background:#ff3b3b;border-radius:2px}
+.tbs{position:absolute;left:70px;top:8px;display:flex;gap:14px}.tb{width:38px;height:22px;border-radius:6px;border:0;background:#17141f;box-shadow:0 3px 0 #0a0810;padding:0;transition:.08s}.tb.on{transform:translateY(3px);box-shadow:none;background:var(--eye)}
+.ring{position:absolute;right:6px;top:-36px;width:36px;height:36px;border:4px solid #c9ced8;border-radius:50%}.strap{position:absolute;right:15px;top:-6px;width:18px;height:16px;background:#17141f;border-radius:4px}
+@keyframes elook{0%,20%{transform:none}28%,40%{transform:translateX(-12px)}48%,60%{transform:translateX(12px)}70%,100%{transform:none}}
+@keyframes eblink{0%,76%,82%,100%{transform:scaleY(1)}79%{transform:scaleY(.1)}}
+.egg{position:fixed;inset:0;z-index:60;background:rgba(5,3,15,.85);display:grid;place-content:center;text-align:center;color:#fff;overflow:hidden}.cf{position:absolute;top:-20px;width:9px;height:14px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}.ver{border:0;background:none;box-shadow:none;padding:4px 0;color:var(--mute);font-size:13px}@media (prefers-reduced-motion:reduce){.cf{animation:none}}
+.fc{border-color:var(--bump,#17141f)}.tp{transform-style:preserve-3d}
+.part{border:0;padding:0;box-shadow:none;cursor:pointer}
+.spk{background:repeating-linear-gradient(135deg,var(--shell) 0 12px,transparent 12px 24px),radial-gradient(circle at 50% 50%,#4a4556 0 22%,#0e0c14 25% 100%)}
+.mic{left:124px;top:16px;bottom:auto;width:10px;height:10px;background:#0e0c14}
+.pnl{cursor:pointer}.pcb{position:absolute;left:30px;right:10px;top:12px;bottom:12px;background:#1f7a5c;border-radius:6px;display:grid;place-content:center;justify-items:center;color:#d8fff0;font:15px "VT323",monospace}.pcb i{width:16px;height:16px;background:#111;margin-top:4px}
+.cube{position:absolute;transform-style:preserve-3d;transition:transform .08s;cursor:pointer}.tbs .cube{position:relative}
+.cube i{position:absolute;display:block;backface-visibility:hidden;background:#0c0a12}
+.cube .cp{inset:0;background:#2a2635;border-radius:5px}.cube.on .cp{background:var(--eye)}.cube.on{transform:translateZ(-4px)}
+.cube .sn{left:0;right:0;top:0;transform-origin:top;transform:rotateX(90deg)}.cube .ss{left:0;right:0;bottom:0;transform-origin:bottom;transform:rotateX(-90deg)}
+.cube .sw2{left:0;top:0;bottom:0;transform-origin:left;transform:rotateY(-90deg)}.cube .se{right:0;top:0;bottom:0;transform-origin:right;transform:rotateY(90deg)}
+.tbs{left:58px;gap:10px;transform-style:preserve-3d}
+.knob3{position:absolute;left:12px;top:3px;width:30px;height:30px;transform-style:preserve-3d;cursor:pointer}
+.dk{position:absolute;inset:0;border-radius:50%;background:#2b2735;display:block}.dk.cap{background:radial-gradient(circle at 35% 30%,#58526a,#1d1a26)}.dk.cap:after{content:"";position:absolute;left:50%;top:2px;width:3px;height:10px;margin-left:-1.5px;background:#ff3b3b;border-radius:2px}
+.bigknob{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6b6580,#1d1a26);position:relative;box-shadow:0 10px 26px rgba(0,0,0,.4)}.bigknob:after{content:"";position:absolute;left:50%;top:10px;width:8px;height:38px;margin-left:-4px;background:#ff3b3b;border-radius:4px}
+.pn.al{border-color:#46f0b8;background:#46f0b8}
+.scr .br{display:none}
+.ey{animation:none;transition:transform .35s;padding:22px 0 0;gap:26px}
+.e{width:34px;height:48px;border-radius:17px;animation:none;overflow:hidden;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--eye) 50%,#fff) 0 10%,var(--eye) 46%);transition:transform .18s,border-radius .25s}.e:after{display:none}
+.ld2{position:absolute;left:0;right:0;top:0;height:0;background:#050308;transition:height .3s;display:block}
+.ck{position:absolute;left:-20%;bottom:-38%;width:140%;height:70%;border-radius:50%;background:#050308;transform:translateY(105%);transition:transform .3s;display:block}
+.ey.look-l{transform:translateX(-12px)}.ey.look-r{transform:translateX(12px)}.ey.blink .e{transform:scaleY(.1)}.ey.happy .ck{transform:none}.ey.sleepy .ld2{height:58%}
+.say{position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:1px 10px;border-radius:10px;background:rgba(255,255,255,.08);font:15px "VT323",monospace;color:var(--eye);white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.fc{box-shadow:none}
+.tp{background:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.1)),var(--shell)}.lf{background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),var(--shell)}.rt{background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)),var(--shell)}.bk{background:linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06)),var(--shell)}.bt{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),var(--shell)}
+.dk.cap{background:#3a3647}.bigknob{background:#2f2b3a}
+.sd{width:26px;height:9px;left:6px;top:14px;border-radius:2px;background:#050407;border:2px solid #2a2832;box-shadow:inset 0 3px 4px #000,0 1px 0 rgba(255,255,255,.18)}
+.sd:before{content:"";position:absolute;left:3px;right:3px;top:2px;height:2px;background:repeating-linear-gradient(90deg,#d9b25e 0 2px,transparent 2px 4px)}
+.led{top:36px}
+.usb{left:9px;top:56px;width:20px;height:36px;border-radius:10px;background:#0b0a0f;border:2px solid #b4b9c4;box-shadow:inset 0 0 6px #000,0 0 0 2px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.2)}
+.usb:after{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:5px;margin-left:-2.5px;background:linear-gradient(#2d2b35,#3a3745);border-radius:2px}
+.say{top:auto;bottom:8px;overflow:visible;max-width:none;border-radius:12px;padding:3px 11px;background:rgba(255,255,255,.14)}
+.say:after{content:"";position:absolute;top:-5px;left:50%;margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:rgba(255,255,255,.14)}
+.ey{padding:0 0 22px}
+.pn.al{border-color:#8b8f99;background:#8b8f99}
+.cc{position:relative;display:grid;place-items:center;background:conic-gradient(#ff3b3b,#ffd23f,#3ce8b0,#3a8dff,#b44bff,#ff3b3b);color:#fff;font-weight:800;font-size:20px;line-height:1;cursor:pointer;text-shadow:0 1px 3px rgba(0,0,0,.5)}.cc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
+.splash.run{animation:out .5s 5.4s forwards}
+.fc{border-radius:22px;outline:1px solid transparent;-webkit-backface-visibility:hidden}
+.tp{transform-style:flat}
+.tpl{position:absolute;width:var(--W);height:var(--D);top:calc((var(--H) - var(--D))/2);transform:rotateX(90deg) translateZ(calc(var(--H)/2));transform-style:preserve-3d;pointer-events:none}
+.tpl .knob3,.tpl .tbs{pointer-events:auto}.tpl .knob3{left:19px;top:10px}.tpl .tbs{left:65px;top:15px}
+.cube i,.dk{outline:1px solid transparent;-webkit-backface-visibility:hidden}
+.spk{background:repeating-linear-gradient(135deg,var(--shell) 0,var(--shell) 10px,rgba(0,0,0,0) 12px,rgba(0,0,0,0) 22px,var(--shell) 24px),radial-gradient(circle at 50% 50%,#4a4556 0 22%,#0e0c14 25% 100%)}
+.cr{position:absolute;display:block;background:var(--bump,#121316);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.cr.f{left:6px;right:6px;top:6px;bottom:6px;transform:translateZ(calc(var(--D)/2 - 6px))}
+.cr.b{left:6px;right:6px;top:6px;bottom:6px;transform:rotateY(180deg) translateZ(calc(var(--D)/2 - 6px))}
+.cr.r,.cr.l{width:calc(var(--D) - 12px);height:calc(var(--H) - 12px);top:6px;left:calc((var(--W) - var(--D) + 12px)/2)}
+.cr.r{transform:rotateY(90deg) translateZ(calc(var(--W)/2 - 6px))}.cr.l{transform:rotateY(-90deg) translateZ(calc(var(--W)/2 - 6px))}
+.cr.t,.cr.o{width:calc(var(--W) - 12px);height:calc(var(--D) - 12px);left:6px;top:calc((var(--H) - var(--D) + 12px)/2)}
+.cr.t{transform:rotateX(90deg) translateZ(calc(var(--H)/2 - 6px))}.cr.o{transform:rotateX(-90deg) translateZ(calc(var(--H)/2 - 6px))}
+.nav button.mid,.nav button.mid.act{color:var(--onpop,#fff)}.nav button.mid.act{box-shadow:0 0 0 4px var(--card),0 0 30px var(--pop)}
+.pn.al{border-color:color-mix(in srgb,#d9b25e 50%,#9a9ea8);background:#0e0c14}.pn.sel{border-color:var(--eye);box-shadow:0 0 8px var(--eye)}
+.cc:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--mat)}.cc svg{position:relative;z-index:1}.cc{color:var(--cv,var(--ink));text-shadow:none}
+html[data-mc="1"][data-theme]{--mat:#7b5535;--card:#c6c6c6;--ink:#1f1f1f;--mute:#4b4b4b;--line:#373737;--glow:rgba(94,178,54,.35);--dots:rgba(0,0,0,.18);--onpop:#fff}
+html[data-mc="1"] body{font-family:"Silkscreen","VT323",monospace;font-size:13px;background-color:#7b5535;background-image:linear-gradient(45deg,rgba(0,0,0,.14) 25%,transparent 25%,transparent 75%,rgba(0,0,0,.14) 75%),linear-gradient(45deg,rgba(0,0,0,.14) 25%,transparent 25%,transparent 75%,rgba(0,0,0,.14) 75%);background-size:32px 32px;background-position:0 0,16px 16px}
+html[data-mc="1"] *{border-radius:0 !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html[data-mc="1"] :is(.card,.tile,.nav){background:#c6c6c6;border:4px solid #373737;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #8b8b8b}
+html[data-mc="1"] :is(.card,.tile,.seg,.top,.egg) button:not(.pn):not(.sc):not(.part):not(.sw):not(.ic):not(.ver){background:#8b8b8b;border:3px solid #373737;box-shadow:inset 3px 3px 0 #c6c6c6,inset -3px -3px 0 #555;color:#fff;text-shadow:2px 2px 0 #3f3f3f}
+html[data-mc="1"] :is(.card,.tile,.seg,.top) button.pri,html[data-mc="1"] .seg button.act{background:#5eb236;border-color:#2b5a14;box-shadow:inset 3px 3px 0 #8fd96a,inset -3px -3px 0 #3d7a22}
+html[data-mc="1"] h1{color:#fff;text-shadow:3px 3px 0 #3f3f3f}
+.top .row{flex-wrap:nowrap}.top h1{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}.top button{width:38px;height:38px;padding:0;display:grid;place-items:center;flex:none}
+.cc svg{display:none}.cc:after{inset:9px;background:var(--cv,var(--mat));border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.tt{display:grid;gap:6px;justify-items:center;padding:8px 6px;width:74px;font-size:12px;border-radius:16px}.tt.on{outline:3px solid var(--pop);outline-offset:2px}
+.tp2{width:100%;height:36px;border-radius:10px;background:var(--tb);display:grid;place-items:center;border:1px solid var(--line)}.tp2 i{width:26px;height:12px;border-radius:6px;background:var(--tc)}
+.mctile .tp2{background:linear-gradient(#5eb236 0 30%,#7b5535 30%);border-radius:0}.mctile .tp2 i{display:none}
+html[data-mc="1"] .top h1{font-size:18px}
+html[data-mc="1"] .nav{background:#8a5a2b;border:4px solid #3b2410;box-shadow:inset 4px 4px 0 #b57a3e,inset -4px -4px 0 #5a3a1a}
+html[data-mc="1"] .nav button{color:#fff;text-shadow:2px 2px 0 #3f3f3f;box-shadow:none}
+html[data-mc="1"] .nav button.act{color:#ffe14a}
+html[data-mc="1"] .nav button.mid{width:56px;height:56px;margin:-26px auto 0;background:#5eb236;border:4px solid #2b5a14;box-shadow:inset 4px 4px 0 #8fd96a,inset -4px -4px 0 #3d7a22,0 4px 0 #1f3f10;color:#fff}
+html[data-mc="1"] .nav button.mid.act{outline:4px solid #ffe14a;outline-offset:2px}
+.fc{border-radius:0}
+.tpl .knob3{left:16px;top:7px;width:36px;height:36px}
+.kcube{position:absolute;left:21px;top:12px;width:26px;height:26px;transform-style:preserve-3d;cursor:pointer}
+.kcube .cp{background:#5a5568}.kcube .cp:after{content:"";position:absolute;left:50%;top:2px;width:3px;height:9px;margin-left:-1.5px;background:#ff3b3b}.kcube .cube i:not(.cp){background:#2b2836}
+.knob3{display:none}.tpl .kcube{pointer-events:auto}
+.mctile{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;text-align:left;font-size:14px}.mctile.on{outline:3px solid var(--pop);outline-offset:2px}
+.blk{width:44px;height:44px;flex:none;background:linear-gradient(#6abf3f 0 28%,#7b5535 28%);box-shadow:inset 0 0 0 3px rgba(0,0,0,.35);image-rendering:pixelated}
+.mctile .lab{flex:1;font-weight:600}.mctile .st{padding:2px 9px;border-radius:99px;background:var(--line);font-size:11px}.mctile.on .st{background:var(--ok);color:#fff}
+html[data-mc="1"][data-theme]{--mat:#1c1e24;--card:#34363c;--ink:#f4f4f4;--mute:#b8bac2;--line:#121316;--glow:rgba(31,215,95,.35);--dots:rgba(255,255,255,.05)}
+html[data-mc="1"] body{background-color:#1c1e24;background-image:linear-gradient(45deg,#23252c 25%,transparent 25%,transparent 75%,#23252c 75%),linear-gradient(45deg,#23252c 25%,transparent 25%,transparent 75%,#23252c 75%);background-size:32px 32px;background-position:0 0,16px 16px;color:#f4f4f4}
+html[data-mc="1"] :is(.card,.tile){background:#34363c;border:4px solid #121316;box-shadow:inset 4px 4px 0 #4d5058,inset -4px -4px 0 #25272c;color:#f4f4f4}
+html[data-mc="1"] p{color:#b8bac2}html[data-mc="1"] :is(.card,.tile) b,html[data-mc="1"] h2{color:#fff;text-shadow:2px 2px 0 #121316}
+html[data-mc="1"] :is(.card,.tile,.seg,.top,.egg) button:not(.pn):not(.sc):not(.part):not(.sw):not(.ic):not(.ver){background:#6b6e76;border:3px solid #121316;box-shadow:inset 3px 3px 0 #9a9da6,inset -3px -3px 0 #45474d;color:#fff;text-shadow:2px 2px 0 #26272b}
+html[data-mc="1"] :is(.card,.tile,.seg,.top) button.pri,html[data-mc="1"] .seg button.act{background:var(--pop);border-color:color-mix(in srgb,var(--pop) 45%,#000);box-shadow:inset 3px 3px 0 color-mix(in srgb,var(--pop) 55%,#fff),inset -3px -3px 0 color-mix(in srgb,var(--pop) 70%,#000);color:var(--onpop);text-shadow:none}
+html[data-mc="1"] button:active{transform:translateY(2px)}
+html[data-mc="1"] .ic{color:#fff;text-shadow:2px 2px 0 #121316}
+html[data-mc="1"] .ic .c{background:#6b6e76;border:3px solid #121316;box-shadow:inset 3px 3px 0 #9a9da6,inset -3px -3px 0 #45474d;color:#fff}
+html[data-mc="1"] .ic.on .c{background:var(--pop);border-color:color-mix(in srgb,var(--pop) 45%,#000);box-shadow:inset 4px 4px 0 color-mix(in srgb,var(--pop) 55%,#fff),inset -4px -4px 0 color-mix(in srgb,var(--pop) 70%,#000),0 0 0 3px #ffe14a;color:var(--onpop)}
+html[data-mc="1"] .nav{background:#4a3320;border:4px solid #1d130a;box-shadow:inset 4px 4px 0 #6b4a2e,inset -4px -4px 0 #30200f}
+html[data-mc="1"] .nav button.mid{background:var(--pop);border:4px solid color-mix(in srgb,var(--pop) 45%,#000);box-shadow:inset 4px 4px 0 color-mix(in srgb,var(--pop) 55%,#fff),inset -4px -4px 0 color-mix(in srgb,var(--pop) 70%,#000),0 4px 0 color-mix(in srgb,var(--pop) 30%,#000);color:var(--onpop)}
+html[data-mc="1"] .chip{background:#25272c;border:3px solid #121316;color:#fff}
+html[data-mc="1"] .msg.bot{background:#25272c;color:#fff;border:3px solid #121316}html[data-mc="1"] .msg.me{background:var(--pop);color:var(--onpop)}
+html[data-mc="1"] :is(input[type=text],input[type=password],textarea,select){background:#17181c;color:#fff;border:3px solid;border-color:#121316 #6b6e76 #6b6e76 #121316}
+html[data-mc="1"] .bar{background:#17181c;border:2px solid #121316}html[data-mc="1"] .log{background:#0c0d10}
+html[data-mc="1"] .tt{background:#6b6e76;border:3px solid #121316;box-shadow:inset 3px 3px 0 #9a9da6,inset -3px -3px 0 #45474d;color:#fff}html[data-mc="1"] .tt.on,html[data-mc="1"] .mctile.on{outline-color:#ffe14a}
+.seg{overflow-x:auto}.seg button{flex:none;padding:9px 12px}
+.card .msg.bot{background:var(--mat);color:var(--ink);border:1px solid var(--line);text-shadow:none}.card .msg.me{color:var(--onpop,#fff)}
+html[data-mc="1"][data-theme="light"]{--mat:#7ab8f0;--card:#c6c6c6;--ink:#1f1f1f;--mute:#4b4b4b;--line:#373737}
+html[data-mc="1"][data-theme="light"] body{background-color:#7ab8f0;background-image:linear-gradient(45deg,#6eaee8 25%,transparent 25%,transparent 75%,#6eaee8 75%),linear-gradient(45deg,#6eaee8 25%,transparent 25%,transparent 75%,#6eaee8 75%);color:#1f1f1f}
+html[data-mc="1"][data-theme="light"] :is(.card,.tile){background:#c6c6c6;border-color:#373737;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #8b8b8b;color:#1f1f1f}
+html[data-mc="1"][data-theme="light"] p{color:#4b4b4b}
+html[data-mc="1"][data-theme="light"] :is(.card,.tile) b,html[data-mc="1"][data-theme="light"] h2{color:#1f1f1f;text-shadow:none}
+html[data-mc="1"][data-theme="light"] :is(.card,.tile,.seg,.top,.egg) button:not(.pn):not(.sc):not(.part):not(.sw):not(.ic):not(.ver){background:#8b8b8b;border-color:#373737;box-shadow:inset 3px 3px 0 #c6c6c6,inset -3px -3px 0 #555;color:#fff;text-shadow:2px 2px 0 #3f3f3f}
+html[data-mc="1"][data-theme="light"] :is(.card,.tile,.seg,.top) button.pri,html[data-mc="1"][data-theme="light"] .seg button.act{background:var(--pop);border-color:color-mix(in srgb,var(--pop) 45%,#000);box-shadow:inset 3px 3px 0 color-mix(in srgb,var(--pop) 55%,#fff),inset -3px -3px 0 color-mix(in srgb,var(--pop) 70%,#000);color:var(--onpop);text-shadow:none}
+html[data-mc="1"][data-theme="light"] .ic{color:#1f1f1f;text-shadow:none}
+html[data-mc="1"][data-theme="light"] .ic .c{background:#8b8b8b;border-color:#373737;box-shadow:inset 3px 3px 0 #c6c6c6,inset -3px -3px 0 #555;color:#fff}
+html[data-mc="1"][data-theme="light"] .ic.on .c{background:var(--pop);border-color:color-mix(in srgb,var(--pop) 45%,#000);box-shadow:inset 4px 4px 0 color-mix(in srgb,var(--pop) 55%,#fff),inset -4px -4px 0 color-mix(in srgb,var(--pop) 70%,#000),0 0 0 3px #ffe14a;color:var(--onpop)}
+html[data-mc="1"][data-theme="light"] .chip{background:#d9d9d9;border-color:#373737;color:#1f1f1f}
+html[data-mc="1"][data-theme="light"] .msg.bot{background:#d9d9d9;color:#1f1f1f;border:3px solid #373737}
+html[data-mc="1"][data-theme="light"] :is(input[type=text],input[type=password],textarea,select){background:#fff;color:#1f1f1f;border-color:#373737 #fff #fff #373737}
+html[data-mc="1"][data-theme="light"] .tt{background:#8b8b8b;border-color:#373737;box-shadow:inset 3px 3px 0 #c6c6c6,inset -3px -3px 0 #555;color:#fff}
+</style></head>
+<body><script>window.addEventListener('error',function(e){var d=document.getElementById('err');if(!d){d=document.createElement('pre');d.id='err';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;max-height:40vh;overflow:auto;background:#300;color:#fdd;padding:8px;font:12px monospace;z-index:99;white-space:pre-wrap';document.body.appendChild(d)}d.textContent+=(e.message||'error')+'\n'});</script><div id="root"><p style="font:15px system-ui;padding:20px">Loading Desk Buddy…</p></div>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script>const {
+  useState,
+  useRef,
+  useEffect
+} = React;
+const lum = h => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(h || '');
+  if (!m) return .5;
+  const n = parseInt(m[1], 16);
+  return (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255;
+};
+const mix = (h, t, f) => {
+  const a = parseInt(h.slice(1), 16),
+    b = t === 'w' ? 255 : 0,
+    c = x => Math.round(x + (b - x) * f);
+  return '#' + [c(a >> 16), c(a >> 8 & 255), c(a & 255)].map(v => v.toString(16).padStart(2, '0')).join('');
+};
+const isDark = st => {
+  try {
+    return st.mode === 'dark' || st.mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches;
+  } catch (e) {
+    return false;
+  }
+};
+const blend = (a, b, f) => {
+  const x = parseInt(a.slice(1), 16),
+    y = parseInt(b.slice(1), 16),
+    c = s => Math.round((x >> s & 255) * (1 - f) + (y >> s & 255) * f);
+  return '#' + [16, 8, 0].map(s => c(s).toString(16).padStart(2, '0')).join('');
+};
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const MODES = {
+  idle: 'Idle',
+  ai: 'Assistant',
+  tracker: 'Tracker',
+  sandbox: 'Sandbox'
+};
+const Bar = ({
+  v,
+  c
+}) => /*#__PURE__*/React.createElement("div", {
+  className: "bar"
+}, /*#__PURE__*/React.createElement("i", {
+  style: {
+    width: v + '%',
+    background: c || 'var(--pop)'
+  }
+}));
+
+/* ---------- 3D device (Desk Buddy V2) ---------- */
+const VIEWS = [['Front', 0, 0], ['Back', 0, 180], ['Left', 0, 90], ['Right', 0, -90], ['Top', -90, 0], ['Angled', -22, -28]];
+const Cube = ({
+  w,
+  h,
+  d,
+  on,
+  ...p
+}) => /*#__PURE__*/React.createElement("div", {
+  className: 'cube' + (on ? ' on' : ''),
+  style: {
+    width: w,
+    height: h
+  },
+  ...p
+}, /*#__PURE__*/React.createElement("i", {
+  className: "cp",
+  style: {
+    transform: `translateZ(${d}px)`
+  }
+}), /*#__PURE__*/React.createElement("i", {
+  className: "sn",
+  style: {
+    height: d
+  }
+}), /*#__PURE__*/React.createElement("i", {
+  className: "ss",
+  style: {
+    height: d
+  }
+}), /*#__PURE__*/React.createElement("i", {
+  className: "sw2",
+  style: {
+    width: d
+  }
+}), /*#__PURE__*/React.createElement("i", {
+  className: "se",
+  style: {
+    width: d
+  }
+}));
+function DialPop({
+  v,
+  onChange,
+  onClose
+}) {
+  const ref = useRef(null);
+  const upd = e => {
+    const r = ref.current.getBoundingClientRect();
+    let a = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI + 90;
+    if (a > 180) a -= 360;
+    a = Math.max(-135, Math.min(135, a));
+    onChange(Math.round((a + 135) / 2.7));
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "egg",
+    style: {
+      background: 'rgba(5,3,15,.72)'
+    },
+    onClick: onClose
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "card",
+    style: {
+      background: 'var(--mat)',
+      color: 'var(--ink)',
+      textAlign: 'center'
+    },
+    onClick: e => e.stopPropagation()
+  }, /*#__PURE__*/React.createElement("b", null, "Dial"), /*#__PURE__*/React.createElement("p", null, "Drag around the knob to turn it."), /*#__PURE__*/React.createElement("div", {
+    ref: ref,
+    style: {
+      width: 200,
+      height: 200,
+      margin: '8px auto',
+      touchAction: 'none',
+      cursor: 'grab'
+    },
+    onPointerDown: e => {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      upd(e);
+    },
+    onPointerMove: e => e.buttons && upd(e)
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "bigknob",
+    style: {
+      transform: `rotate(${-135 + v * 2.7}deg)`
+    }
+  })), /*#__PURE__*/React.createElement("input", {
+    type: "range",
+    min: "0",
+    max: "100",
+    value: v,
+    onChange: e => onChange(+e.target.value),
+    style: {
+      width: '100%'
+    },
+    "aria-label": "Dial level"
+  }), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      margin: '6px 0 10px'
+    }
+  }, v, "%"), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    onClick: onClose
+  }, "Done")));
+}
+function Device3D({
+  s,
+  set,
+  shell,
+  eye,
+  snd,
+  bump,
+  clk,
+  dark
+}) {
+  const L = lum(shell),
+    tr = Math.abs(lum(bump) - L) < .14 ? L > .5 ? mix(bump, 'k', .55) : mix(bump, 'w', .55) : bump;
+  const bgpad = !dark && L > .68 ? 'radial-gradient(circle at 50% 45%,#3a3358,#171326)' : dark && L < .2 ? 'radial-gradient(circle at 50% 45%,#f4efe8,#cfc7ba)' : 'none';
+  const tt = useRef(null),
+    [tex, setTex] = useState(null),
+    [rot, setRot] = useState({
+      x: -22,
+      y: -28
+    }),
+    [drag, setDrag] = useState(false),
+    [pad, setPad] = useState(null),
+    [info, setInfo] = useState(null),
+    [alloc, setAlloc] = useState({}),
+    [vi, setVi] = useState(5),
+    [open, setOpen] = useState(false),
+    [dial, setDial] = useState(false),
+    [ex, setEx] = useState('idle'),
+    [mi, setMi] = useState(0),
+    last = useRef(null);
+  useEffect(() => {
+    const L = ['idle', 'look-l', 'look-r', 'idle', 'blink', 'happy', 'idle', 'sleepy', 'blink', 'wow'];
+    let i = 0;
+    const a = setInterval(() => {
+        i = (i + 1) % L.length;
+        setEx(L[i]);
+      }, 1500),
+      b = setInterval(() => setMi(x => x + 1), 1900);
+    return () => {
+      clearInterval(a);
+      clearInterval(b);
+    };
+  }, []);
+  const down = e => {
+    last.current = [e.clientX, e.clientY];
+    setDrag(true);
+  };
+  const move = e => {
+    if (!last.current) return;
+    const dx = e.clientX - last.current[0],
+      dy = e.clientY - last.current[1];
+    last.current = [e.clientX, e.clientY];
+    setRot(r => ({
+      x: Math.max(-90, Math.min(90, r.x - dy * .5)),
+      y: r.y + dx * .6
+    }));
+  };
+  const up = () => {
+    last.current = null;
+    setDrag(false);
+  };
+  const turn = () => {
+    const n = (vi + 1) % VIEWS.length;
+    setVi(n);
+    const [, x, y] = VIEWS[n];
+    setRot(r => ({
+      x,
+      y: y + 360 * Math.round((r.y - y) / 360)
+    }));
+  };
+  const stop = e => e.stopPropagation(),
+    bp = n => clk && beep(n);
+  const say = t => {
+    snd && beep('touch');
+    setPad(null);
+    setInfo(t);
+  };
+  const pick = k => {
+    snd && beep('touch');
+    setInfo(null);
+    setPad(k);
+  };
+  const hold = i => ({
+    onPointerDown: e => {
+      stop(e);
+      bp('click');
+      set.btn(i, true);
+    },
+    onPointerUp: () => set.btn(i, false),
+    onPointerLeave: () => s.btn[i] && set.btn(i, false)
+  });
+  const pressed = s.btn.findIndex(Boolean);
+  const msgs = pressed >= 0 ? ['Click ' + (pressed + 1)] : {
+    idle: ['Hello!', 'Dial ' + s.pot + '%'],
+    ai: ['Listening…'],
+    tracker: ['Find My on'],
+    sandbox: [s.routine || 'Sandbox ready']
+  }[s.mode];
+  const pin = (k, lab) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    "aria-label": lab,
+    className: 'pn' + (pad === k ? ' sel' : '') + (alloc[k] && alloc[k].trim() ? ' al' : ''),
+    onPointerDown: stop,
+    onClick: () => pick(k)
+  });
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "stage2",
+    style: {
+      '--shell': shell,
+      '--eye': eye,
+      '--bump': tr,
+      background: bgpad,
+      borderRadius: 22
+    },
+    onPointerDown: down,
+    onPointerMove: move,
+    onPointerUp: up,
+    onPointerLeave: up
+  }, /*#__PURE__*/React.createElement("div", {
+    className: 'bx' + (drag ? ' drag' : ''),
+    style: {
+      transform: `rotateX(${rot.x}deg) rotateY(${rot.y}deg)`
+    }
+  }, /*#__PURE__*/React.createElement("i", {
+    className: "ring"
+  }), /*#__PURE__*/React.createElement("i", {
+    className: "strap"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "fc fr"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "scr",
+    onPointerDown: e => {
+      const r = e.currentTarget.getBoundingClientRect();
+      setTex((e.clientX < r.left + r.width / 2 ? 'look-l' : 'look-r') + ' happy');
+      snd && beep('touch');
+      clearTimeout(tt.current);
+      tt.current = setTimeout(() => setTex(null), 1400);
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "say"
+  }, msgs[mi % msgs.length]), /*#__PURE__*/React.createElement("div", {
+    className: 'ey ' + (pressed >= 0 ? 'wow' : tex || ex)
+  }, [0, 1].map(i => /*#__PURE__*/React.createElement("b", {
+    key: i,
+    className: "e"
+  }, /*#__PURE__*/React.createElement("i", {
+    className: "ld2"
+  }), /*#__PURE__*/React.createElement("i", {
+    className: "ck"
+  })))))), /*#__PURE__*/React.createElement("div", {
+    className: "fc bk"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "part spk",
+    "aria-label": "Speaker",
+    onPointerDown: stop,
+    onClick: () => say('Speaker (8Ω, 1.5W) sits behind this grille.')
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "part mic",
+    "aria-label": "Microphone",
+    onPointerDown: stop,
+    onClick: () => say('Microphone hole, placed away from the speaker.')
+  }), /*#__PURE__*/React.createElement("div", {
+    className: 'pnl' + (open ? ' open' : ''),
+    role: "button",
+    tabIndex: 0,
+    "aria-label": "Removable panel",
+    onPointerDown: stop,
+    onClick: () => {
+      setOpen(o => !o);
+      say('Removable panel. It covers the ESP32-S3 Mini and spare wiring. Tap to peek inside.');
+    }
+  }, open && /*#__PURE__*/React.createElement("div", {
+    className: "pcb"
+  }, /*#__PURE__*/React.createElement("span", null, "ESP32-S3 Mini"), /*#__PURE__*/React.createElement("i", null)), [0, 1].map(i => /*#__PURE__*/React.createElement("button", {
+    key: i,
+    "aria-label": 'Touch screw ' + (i + 1),
+    className: 'sc ' + (i ? 'b' : 't') + (s.touch[i] ? ' on' : ''),
+    onClick: stop,
+    onPointerDown: e => {
+      stop(e);
+      bp('touch');
+      set.touch(i, true);
+    },
+    onPointerUp: () => set.touch(i, false),
+    onPointerLeave: () => s.touch[i] && set.touch(i, false)
+  })))), /*#__PURE__*/React.createElement("div", {
+    className: "fc lf"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "part sd",
+    "aria-label": "SD card slot",
+    onPointerDown: stop,
+    onClick: () => say('SD card slot on the back of the LCD module. Holds music, update files and scripts.')
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "part led",
+    "aria-label": "Charging LED",
+    onPointerDown: stop,
+    onClick: () => say('Charging LED.')
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "part usb",
+    "aria-label": "USB-C port",
+    onPointerDown: stop,
+    onClick: () => say('USB-C charging port, through the TP4056 board.')
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "gp4"
+  }, [1, 2, 3, 4].map(n => pin('H' + n, 'Extra GPIO pin ' + n)))), /*#__PURE__*/React.createElement("div", {
+    className: "fc rt"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "pins"
+  }, [1, 2, 3, 4, 5, 6].map(n => pin('R' + n, 'GPIO pin ' + n)))), /*#__PURE__*/React.createElement("div", {
+    className: "fc tp"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "tpl"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "knob3",
+    role: "button",
+    tabIndex: 0,
+    "aria-label": "Dial",
+    onPointerDown: stop,
+    onClick: () => {
+      snd && beep('click');
+      setDial(true);
+    },
+    style: {
+      transform: `rotateZ(${-135 + s.pot * 2.7}deg)`
+    }
+  }, ['#3a3647', '#443f53', '#4e4960', '#585369', '#625d73'].map((c, i) => /*#__PURE__*/React.createElement("i", {
+    key: i,
+    className: "dk",
+    style: {
+      background: c,
+      transform: `translateZ(${i * 3.5}px)`
+    }
+  })), /*#__PURE__*/React.createElement("i", {
+    className: "dk cap",
+    style: {
+      transform: 'translateZ(18px)',
+      background: '#7a748c'
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "kcube",
+    role: "button",
+    tabIndex: 0,
+    "aria-label": "Dial",
+    onPointerDown: stop,
+    onClick: () => {
+      snd && beep('click');
+      setDial(true);
+    },
+    style: {
+      transform: `rotateZ(${-135 + s.pot * 2.7}deg)`
+    }
+  }, /*#__PURE__*/React.createElement(Cube, {
+    w: 26,
+    h: 26,
+    d: 14
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "tbs"
+  }, [0, 1, 2, 3].map(i => /*#__PURE__*/React.createElement(Cube, {
+    key: i,
+    w: 34,
+    h: 20,
+    d: 6,
+    on: s.btn[i],
+    role: "button",
+    tabIndex: 0,
+    "aria-label": 'Button ' + (i + 1),
+    ...hold(i)
+  })))), /*#__PURE__*/React.createElement("div", {
+    className: "fc bt"
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: turn
+  }, "Turn · ", VIEWS[vi][0])), pad ? /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      marginTop: 8,
+      flexWrap: 'nowrap'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      whiteSpace: 'nowrap'
+    }
+  }, pad[0] === 'H' ? 'Extra pin ' : 'Pin ', pad.slice(1)), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    placeholder: "Free. Type what it controls",
+    value: alloc[pad] || '',
+    onChange: e => setAlloc(a => ({
+      ...a,
+      [pad]: e.target.value
+    })),
+    "aria-label": "What this pin is used for"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      justifyContent: 'center',
+      marginTop: 6
+    }
+  }, ['Haptics', 'LED', 'Sensor', 'I²C', 'Headphone', 'Button'].map(x => /*#__PURE__*/React.createElement("button", {
+    key: x,
+    style: {
+      padding: '4px 10px',
+      fontSize: 12
+    },
+    onClick: () => setAlloc(a => ({
+      ...a,
+      [pad]: x
+    }))
+  }, x))), /*#__PURE__*/React.createElement("p", {
+    style: {
+      textAlign: 'center'
+    }
+  }, "Gold means free, a grey tint means in use. Tap a name or type your own. It is not automatic.")) : /*#__PURE__*/React.createElement("p", {
+    style: {
+      textAlign: 'center',
+      marginTop: 8
+    }
+  }, info || 'Drag to turn it. Tap the dial, pins and parts.'), dial && /*#__PURE__*/React.createElement(DialPop, {
+    v: s.pot,
+    onChange: set.pot,
+    onClose: () => setDial(false)
+  }));
+}
+
+/* ---------- tabs ---------- */
+const IC = {
+  home: 'M3 11l9-8 9 8M5 10v10h14V10',
+  chat: 'M4 5h16v11H9l-5 4z',
+  wifi: 'M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M8.5 16.5a5 5 0 017 0M12 20h.01',
+  pin: 'M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12a2 2 0 100-4 2 2 0 000 4z',
+  flask: 'M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  chip: 'M7 7h10v10H7zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4',
+  sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',
+  moon: 'M20 14A8 8 0 0110 4a8 8 0 1010 10z',
+  sliders: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6',
+  drop: 'M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z'
+};
+const Ic = ({
+  n,
+  s = 22
+}) => /*#__PURE__*/React.createElement("svg", {
+  width: s,
+  height: s,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "1.9",
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": "true"
+}, /*#__PURE__*/React.createElement("path", {
+  d: IC[n]
+}));
+const MI = {
+  idle: 'chip',
+  ai: 'chat',
+  tracker: 'pin',
+  sandbox: 'flask'
+};
+function HomeTab({
+  s,
+  set,
+  send,
+  connect,
+  go,
+  st,
+  conn,
+  setConn,
+  cerr,
+  forget
+}) {
+  const nets = [['Wi-Fi', s.net.wifi], ['Relay', s.net.ts], ['Bluetooth', s.net.ble]];
+  return /*#__PURE__*/React.createElement("div", {
+    className: "bento"
+  }, /*#__PURE__*/React.createElement("section", {
+    className: "tile hero span2"
+  }, /*#__PURE__*/React.createElement(Device3D, {
+    s: s,
+    set: set,
+    shell: st.shell,
+    snd: st.sound,
+    clk: st.clicks,
+    dark: isDark(st),
+    bump: st.bump,
+    eye: st.devEye || (st.eyeFollow ? 'var(--pop)' : '#2ee6ff')
+  })), /*#__PURE__*/React.createElement("section", {
+    className: "tile span2"
+  }, /*#__PURE__*/React.createElement("b", null, "Modes"), /*#__PURE__*/React.createElement("div", {
+    className: "icons"
+  }, Object.entries(MODES).map(([k, v]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: 'ic' + (s.mode === k ? ' on' : ''),
+    onClick: () => send({
+      cmd: 'mode',
+      v: k
+    })
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "c"
+  }, /*#__PURE__*/React.createElement(Ic, {
+    n: MI[k]
+  })), v)))), /*#__PURE__*/React.createElement("section", {
+    className: "tile"
+  }, /*#__PURE__*/React.createElement("b", null, "Inputs"), /*#__PURE__*/React.createElement("p", null, "Dial ", s.pot, "%"), /*#__PURE__*/React.createElement("p", null, "Buttons"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: 'var(--ink)',
+      letterSpacing: 3
+    }
+  }, s.btn.map(b => b ? '●' : '○').join(' ')), /*#__PURE__*/React.createElement("p", null, "Touch screws"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: 'var(--ink)',
+      letterSpacing: 3
+    }
+  }, s.touch.map(b => b ? '●' : '○').join(' '))), /*#__PURE__*/React.createElement("section", {
+    className: "tile"
+  }, /*#__PURE__*/React.createElement("b", null, "Network"), nets.map(([n, v]) => /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    key: n,
+    style: {
+      marginTop: 6
+    }
+  }, /*#__PURE__*/React.createElement("i", {
+    className: 'dot ' + (v === 'ok' ? 'ok' : v === 'try' ? 'try' : '')
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13
+    }
+  }, n))), /*#__PURE__*/React.createElement("button", {
+    style: {
+      marginTop: 10,
+      width: '100%'
+    },
+    onClick: () => go('net')
+  }, "Check")), /*#__PURE__*/React.createElement("section", {
+    className: "tile span2"
+  }, /*#__PURE__*/React.createElement("b", null, "Connect"), /*#__PURE__*/React.createElement("p", null, [['USB', typeof navigator !== 'undefined' && navigator.serial], ['Bluetooth', typeof navigator !== 'undefined' && navigator.bluetooth], ['Wi-Fi', true]].map(([n, ok]) => n + (ok ? ' yes' : ' no')).join(' · '), " in this window"), /*#__PURE__*/React.createElement("input", {
+    type: "password",
+    placeholder: "Device PIN (Bluetooth and Wi-Fi)",
+    value: conn.pin,
+    onChange: e => setConn(c => ({
+      ...c,
+      pin: e.target.value
+    })),
+    "aria-label": "Device PIN",
+    style: {
+      marginTop: 6
+    }
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    placeholder: "Wi-Fi address, like deskbuddy.local or 192.168.1.50",
+    value: conn.addr,
+    onChange: e => setConn(c => ({
+      ...c,
+      addr: e.target.value
+    })),
+    "aria-label": "Device address",
+    style: {
+      marginTop: 6
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "row sp",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Remember this device and reconnect automatically"), /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: conn.remember,
+    onChange: e => setConn(c => ({
+      ...c,
+      remember: e.target.checked
+    })),
+    "aria-label": "Remember this device"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    onClick: () => connect('usb')
+  }, "USB"), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    onClick: () => connect('ble')
+  }, "Bluetooth"), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    onClick: () => connect('wifi')
+  }, "Wi-Fi"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => connect('demo')
+  }, "Demo"), /*#__PURE__*/React.createElement("button", {
+    onClick: forget
+  }, "Forget")), /*#__PURE__*/React.createElement("p", null, "The PIN and address are saved only on this computer or phone, and only while Remember is on."), cerr && /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: 'var(--ink)'
+    }
+  }, cerr)), /*#__PURE__*/React.createElement("section", {
+    className: "tile span2"
+  }, /*#__PURE__*/React.createElement("b", null, "Live log"), /*#__PURE__*/React.createElement("div", {
+    className: "log"
+  }, s.logs.length ? s.logs.map((l, i) => /*#__PURE__*/React.createElement("div", {
+    key: i
+  }, l)) : 'Nothing yet. Send a command.')));
+}
+function MoreTab(p) {
+  const [t, setT] = useState('sbx');
+  const C = {
+    sbx: SandboxTab,
+    fw: FlashTab,
+    in: IndoorTab,
+    files: FilesTab,
+    soon: SoonTab
+  }[t];
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "seg"
+  }, [['sbx', 'Sandbox'], ['fw', 'Flash'], ['in', 'Indoor'], ['files', 'Files'], ['soon', 'Soon']].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: t === k ? 'act' : '',
+    onClick: () => setT(k)
+  }, l))), /*#__PURE__*/React.createElement(C, p));
+}
+function AssistantTab({
+  s,
+  send
+}) {
+  const [prov, setProv] = useState('gemini'),
+    [key, setKey] = useState(''),
+    [model, setModel] = useState('gemini-2.5-flash'),
+    [url, setUrl] = useState(''),
+    [tok, setTok] = useState('');
+  const [q, setQ] = useState(''),
+    [m, setM] = useState([{
+      b: 1,
+      t: 'Hi! Ask me something.'
+    }]),
+    [busy, setBusy] = useState(false),
+    [note, setNote] = useState('');
+  const real = ['usb', 'ble', 'wifi'].includes(s.link),
+    dev = s.dev,
+    tm = useRef(null);
+  useEffect(() => {
+    if (s.answer) {
+      clearTimeout(tm.current);
+      setM(x => [...x, {
+        b: 1,
+        t: s.answer.t
+      }]);
+      setBusy(false);
+    }
+  }, [s.answer && s.answer.id]);
+  const saveKey = () => {
+    send(prov === 'relay' ? {
+      cmd: 'relay',
+      url,
+      token: tok
+    } : {
+      cmd: 'ai',
+      provider: 'gemini',
+      key,
+      model
+    });
+    if (prov === 'relay') send({
+      cmd: 'ai',
+      provider: 'relay'
+    });
+    setNote(real ? 'Saved on the device. The app and the device now use the same settings.' : 'Saved in this window only. Connect your device to send it there.');
+  };
+  const ask = async () => {
+    if (!q.trim() || busy) return;
+    const t = q.trim();
+    setQ('');
+    setBusy(true);
+    setM(x => [...x, {
+      t
+    }]);
+    if (real) {
+      send({
+        cmd: 'ask',
+        v: t
+      });
+      tm.current = setTimeout(() => {
+        setBusy(false);
+        setM(x => [...x, {
+          b: 1,
+          t: 'The device did not answer. Check its Wi-Fi and key.'
+        }]);
+      }, 25000);
+      return;
+    }
+    let a;
+    try {
+      if (prov === 'gemini' && key) {
+        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': key
+          },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{
+                text: 'You are Desk Buddy, a tiny friendly desk robot. Answer in under 40 words.'
+              }]
+            },
+            contents: [{
+              parts: [{
+                text: t
+              }]
+            }],
+            generationConfig: {
+              maxOutputTokens: 200,
+              thinkingConfig: {
+                thinkingBudget: 0
+              }
+            }
+          })
+        });
+        const j = await r.json();
+        a = j.candidates && j.candidates[0] && j.candidates[0].content.parts[0].text || j.error && j.error.message || 'No answer';
+      } else if (prov === 'relay' && url) {
+        const r = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(tok ? {
+              Authorization: 'Bearer ' + tok
+            } : {})
+          },
+          body: JSON.stringify({
+            q: t
+          })
+        });
+        const j = await r.json();
+        a = j.a || JSON.stringify(j);
+      } else {
+        await wait(500);
+        a = faq(t);
+      }
+    } catch (e) {
+      a = 'Could not reach the assistant from this window. Connect your device and ask through it, or check the key and your internet.';
+    }
+    setM(x => [...x, {
+      b: 1,
+      t: a
+    }]);
+    setBusy(false);
+  };
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Assistant"), /*#__PURE__*/React.createElement("p", null, real ? dev ? 'Your device uses ' + (dev.ai || 'unknown') + (dev.aik ? ' and has a key saved.' : ' and has no key yet.') : 'Reading the device…' : 'Not connected. Questions go straight from this app.'), /*#__PURE__*/React.createElement("select", {
+    value: prov,
+    onChange: e => setProv(e.target.value),
+    "aria-label": "Assistant",
+    style: {
+      marginTop: 6
+    }
+  }, /*#__PURE__*/React.createElement("option", {
+    value: "gemini"
+  }, "Gemini (Google AI Studio key)"), /*#__PURE__*/React.createElement("option", {
+    value: "relay"
+  }, "My own relay")), prov === 'gemini' ? /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("input", {
+    type: "password",
+    placeholder: "Gemini API key",
+    value: key,
+    onChange: e => setKey(e.target.value),
+    "aria-label": "Gemini API key",
+    style: {
+      marginTop: 8
+    }
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    placeholder: "Model",
+    value: model,
+    onChange: e => setModel(e.target.value),
+    "aria-label": "Model",
+    style: {
+      marginTop: 8
+    }
+  })) : /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    placeholder: "Relay address, like http://100.x.y.z:8080/chat",
+    value: url,
+    onChange: e => setUrl(e.target.value),
+    "aria-label": "Relay address",
+    style: {
+      marginTop: 8
+    }
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "password",
+    placeholder: "Token (optional)",
+    value: tok,
+    onChange: e => setTok(e.target.value),
+    "aria-label": "Token",
+    style: {
+      marginTop: 8
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    onClick: saveKey
+  }, real ? 'Save to device' : 'Save'), /*#__PURE__*/React.createElement("span", {
+    className: "chip"
+  }, /*#__PURE__*/React.createElement("i", {
+    className: 'dot ' + (busy ? 'try' : 'ok')
+  }), busy ? 'Thinking…' : 'Ready')), note && /*#__PURE__*/React.createElement("p", null, note), /*#__PURE__*/React.createElement("p", null, "Keys stay in memory here and are not saved by the app. With no key, a small offline FAQ answers.")), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, m.map((x, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    className: 'msg ' + (x.b ? 'bot' : 'me')
+  }, x.t)), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    style: {
+      flex: 1
+    },
+    placeholder: "Type a question",
+    value: q,
+    onChange: e => setQ(e.target.value),
+    onKeyDown: e => e.key === 'Enter' && ask(),
+    "aria-label": "Question"
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    onClick: ask,
+    disabled: busy
+  }, "Send"))));
+}
+function NetworkTab({
+  s,
+  setNet,
+  log
+}) {
+  const [ssid, setSsid] = useState(''),
+    [p, setP] = useState(0),
+    [run, setRun] = useState(false);
+  const check = async () => {
+    setRun(true);
+    setP(0);
+    setNet({
+      wifi: 'try',
+      ts: 'off',
+      ble: 'off'
+    });
+    await wait(700);
+    setP(33);
+    setNet({
+      wifi: 'ok',
+      ts: 'try',
+      ble: 'off'
+    });
+    log('Wi-Fi joined ' + (ssid || '(demo hotspot)'));
+    await wait(700);
+    setP(66);
+    setNet({
+      wifi: 'ok',
+      ts: 'ok',
+      ble: 'try'
+    });
+    log('Relay reachable');
+    await wait(600);
+    setP(100);
+    setNet({
+      wifi: 'ok',
+      ts: 'ok',
+      ble: 'ok'
+    });
+    log('BLE link ready');
+    setRun(false);
+  };
+  const R = ({
+    n,
+    v,
+    d
+  }) => /*#__PURE__*/React.createElement("div", {
+    className: "step"
+  }, /*#__PURE__*/React.createElement("i", {
+    className: 'dot ' + (v === 'ok' ? 'ok' : v === 'try' ? 'try' : ''),
+    style: {
+      marginTop: 6
+    }
+  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, n), /*#__PURE__*/React.createElement("p", null, v === 'ok' ? 'Connected' : v === 'try' ? 'Checking…' : 'Not checked', ". ", d)));
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Phone hotspot"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    placeholder: "Hotspot name",
+    value: ssid,
+    onChange: e => setSsid(e.target.value),
+    "aria-label": "Hotspot name",
+    style: {
+      marginTop: 6
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      margin: '8px 0'
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    disabled: run,
+    onClick: check
+  }, "Run connection check")), /*#__PURE__*/React.createElement(Bar, {
+    v: p,
+    c: "var(--ok)"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement(R, {
+    n: "Wi-Fi",
+    v: s.net.wifi,
+    d: "ESP32 joins 2.4 GHz only."
+  }), /*#__PURE__*/React.createElement(R, {
+    n: "Relay (Tailscale)",
+    v: s.net.ts,
+    d: "Your PC or server that talks to the AI."
+  }), /*#__PURE__*/React.createElement(R, {
+    n: "Bluetooth",
+    v: s.net.ble,
+    d: "Used for app control."
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Good to know"), /*#__PURE__*/React.createElement("p", null, "iPhone hotspot: turn on “Maximize Compatibility” so it uses 2.4 GHz. Android: choose the 2.4 GHz band."), /*#__PURE__*/React.createElement("p", null, "The ESP32 can’t run Tailscale itself. Put Tailscale on a PC or Raspberry Pi, run your assistant there, and expose it with Tailscale Funnel. The device calls that address over the hotspot.")));
+}
+const ROUTINES = [['Button test', 'Press all 4 buttons'], ['Screen sweep', 'Checks the whole screen'], ['Dial meter', 'Dial drives a bar'], ['Speaker beep', 'Plays a test tone'], ['SD & touch test', 'Checks the SD card and touch']];
+function SandboxTab({
+  s,
+  send,
+  log
+}) {
+  const [p, setP] = useState(0),
+    [run, setRun] = useState(null);
+  const go = async r => {
+    setRun(r);
+    setP(0);
+    send({
+      cmd: 'mode',
+      v: 'sandbox'
+    });
+    send({
+      cmd: 'sandbox',
+      v: r
+    });
+    for (let i = 1; i <= 10; i++) {
+      await wait(220);
+      setP(i * 10);
+    }
+    log('Test done: ' + r + ' (passed)');
+    setRun(null);
+    send({
+      cmd: 'sandbox',
+      v: null
+    });
+    send({
+      cmd: 'mode',
+      v: 'idle'
+    });
+  };
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "row sp"
+  }, /*#__PURE__*/React.createElement("b", null, "Core firmware"), /*#__PURE__*/React.createElement("span", {
+    className: "chip"
+  }, /*#__PURE__*/React.createElement("i", {
+    className: "dot ok"
+  }), "Protected")), /*#__PURE__*/React.createElement("p", null, "Tests run in a temporary slot with a time limit. Stopping, or a reboot, restores the normal firmware.")), ROUTINES.map(([n, d]) => /*#__PURE__*/React.createElement("div", {
+    className: "card",
+    key: n
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "row sp"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, n), /*#__PURE__*/React.createElement("p", null, d)), /*#__PURE__*/React.createElement("button", {
+    disabled: !!run,
+    className: "pri",
+    onClick: () => go(n)
+  }, "Run")), run === n && /*#__PURE__*/React.createElement(Bar, {
+    v: p
+  }))), run && /*#__PURE__*/React.createElement("button", {
+    style: {
+      marginTop: 12
+    },
+    onClick: () => {
+      setRun(null);
+      send({
+        cmd: 'sandbox',
+        v: null
+      });
+      send({
+        cmd: 'mode',
+        v: 'idle'
+      });
+    }
+  }, "Stop and restore core"));
+}
+function FlashTab({
+  log
+}) {
+  const [done, setDone] = useState({}),
+    [f, setF] = useState(null),
+    [p, setP] = useState(0),
+    [ver, setVer] = useState('0.1.0');
+  const ladder = [['USB serial hello', 'Plug in USB, press “Connect by USB”, send a mode command.'], ['OLED + buttons', 'Run the I²C scan and Button test in Sandbox.'], ['Wi-Fi check', 'Join your phone hotspot and run the connection check.'], ['Bluetooth control', 'Pair with the app and change modes wirelessly.'], ['Over-the-air update', 'Send a build from this tab. Keep USB as backup.']];
+  const send = async () => {
+    if (!f) return;
+    setP(0);
+    for (let i = 1; i <= 20; i++) {
+      await wait(120);
+      setP(i * 5);
+    }
+    const v = '0.1.' + (+ver.split('.')[2] + 1);
+    setVer(v);
+    log('Update installed, now v' + v);
+  };
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Test ladder"), /*#__PURE__*/React.createElement("p", null, "Do these in order. Stop at the first one that fails."), ladder.map(([t, d], i) => /*#__PURE__*/React.createElement("div", {
+    className: "step",
+    key: t
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: !!done[i],
+    onChange: () => setDone(x => ({
+      ...x,
+      [i]: !x[i]
+    })),
+    "aria-label": t
+  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, t), /*#__PURE__*/React.createElement("p", null, d))))), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "row sp"
+  }, /*#__PURE__*/React.createElement("b", null, "Firmware update"), /*#__PURE__*/React.createElement("span", {
+    className: "chip"
+  }, "v", ver)), /*#__PURE__*/React.createElement("p", null, "First flash: over USB with a browser tool (Chrome or Edge). After that, updates go over Wi-Fi."), /*#__PURE__*/React.createElement("label", {
+    className: "btn",
+    style: {
+      display: 'inline-block',
+      marginTop: 6
+    }
+  }, "Choose firmware file", /*#__PURE__*/React.createElement("input", {
+    type: "file",
+    accept: ".bin",
+    hidden: true,
+    onChange: e => {
+      setF(e.target.files[0]);
+      setP(0);
+    }
+  })), /*#__PURE__*/React.createElement("p", null, f ? f.name : 'No file chosen.'), /*#__PURE__*/React.createElement(Bar, {
+    v: p,
+    c: "var(--ok)"
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    disabled: !f,
+    onClick: send
+  }, "Send update"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      marginTop: 8
+    }
+  }, "The ESP32 keeps two firmware slots. If a new version misbehaves, hold button 1 while powering on to boot the previous one.")));
+}
+function SoonTab() {
+  const items = [['Haptics', 'Needs a haptic driver module. Your Taptic Engine waits for one.'], ['Voice', 'Add the INMP441 microphone, then wake and talk.'], ['Battery gauge', 'Two resistors on an analog pin show charge level.'], ['Pocket games', 'Use the buttons and dial for small games.']];
+  return /*#__PURE__*/React.createElement("div", null, items.map(([n, d]) => /*#__PURE__*/React.createElement("div", {
+    key: n,
+    className: "card soon"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "row sp"
+  }, /*#__PURE__*/React.createElement("b", null, n), /*#__PURE__*/React.createElement("span", {
+    className: "chip"
+  }, "Coming soon")), /*#__PURE__*/React.createElement("p", null, d))));
+}
+
+/* ---------- settings + intro + app shell ---------- */
+const L = {
+  en: {
+    ai: 'Assistant',
+    net: 'Network',
+    home: 'Home',
+    trk: 'Tracker',
+    more: 'More',
+    set: 'Settings'
+  },
+  es: {
+    ai: 'Asistente',
+    net: 'Red',
+    home: 'Inicio',
+    trk: 'Rastreador',
+    more: 'Más',
+    set: 'Ajustes'
+  },
+  fr: {
+    ai: 'Assistant',
+    net: 'Réseau',
+    home: 'Accueil',
+    trk: 'Traceur',
+    more: 'Plus',
+    set: 'Réglages'
+  },
+  hi: {
+    ai: 'सहायक',
+    net: 'नेटवर्क',
+    home: 'होम',
+    trk: 'ट्रैकर',
+    more: 'और',
+    set: 'सेटिंग्स'
+  }
+};
+const SHELL = {
+  Orange: '#ff5a0a',
+  Black: '#2b2a33',
+  Blue: '#2f6bff',
+  Green: '#1fbf75',
+  White: '#e9e6df'
+};
+const BUMP = {
+  Black: '#121316',
+  Navy: '#1a2340',
+  Grey: '#4a4a55',
+  White: '#f1efe9'
+};
+const ACC = {
+  Orange: '#ff6a00',
+  Green: '#1fbf75',
+  Pink: '#ff3d8b',
+  Blue: '#3a8dff'
+};
+const SND = {
+  boop: [[330, 0], [440, .1]],
+  blip: [[900, 0]],
+  happy: [[523, 0], [659, .1], [784, .2]],
+  whoop: [[300, 0], [500, .07], [800, .14], [1000, .21]],
+  yawn: [[500, 0], [420, .18], [330, .36], [240, .54]],
+  love: [[660, 0], [880, .12], [990, .24]],
+  wink: [[1200, 0], [1600, .08]],
+  click: [[700, 0]],
+  mcclick: [[180, 0], [260, .035]],
+  touch: [[1000, 0], [1300, .06]],
+  fan: [[523, 0], [659, .1], [784, .2], [1047, .3], [784, .42], [1047, .54], [1319, .66]]
+};
+function tone(c, name) {
+  const t = c.currentTime;
+  SND[name].forEach(([f, d]) => {
+    const o = c.createOscillator(),
+      g = c.createGain();
+    o.type = name === 'mcclick' ? 'square' : 'sine';
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0, t + d);
+    g.gain.linearRampToValueAtTime(name === 'mcclick' ? .07 : .18, t + d + .02);
+    g.gain.exponentialRampToValueAtTime(.001, t + d + .16);
+    o.connect(g);
+    g.connect(c.destination);
+    o.start(t + d);
+    o.stop(t + d + .18);
+  });
+}
+let AC = null;
+function beep(n) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    AC.resume();
+    if (AC.state === 'running') tone(AC, n);
+  } catch (e) {}
+}
+let MUS = null;
+function musicOn(on) {
+  clearInterval(MUS);
+  MUS = null;
+  if (!on) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    AC.resume();
+  } catch (e) {
+    return;
+  }
+  const N = [262, 294, 330, 392, 440, 523, 392, 330];
+  let i = 0;
+  MUS = setInterval(() => {
+    if (!AC || AC.state !== 'running' || Math.random() < .3) return;
+    const t = AC.currentTime,
+      o = AC.createOscillator(),
+      g = AC.createGain();
+    o.type = 'triangle';
+    o.frequency.value = N[(i++ + Math.floor(Math.random() * 3)) % N.length];
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(.05, t + .05);
+    g.gain.exponentialRampToValueAtTime(.001, t + 1.4);
+    o.connect(g);
+    g.connect(AC.destination);
+    o.start(t);
+    o.stop(t + 1.5);
+  }, 620);
+}
+const SEQ = [[500, 'look-l', 'boop'], [1100, 'look-r', ''], [1700, 'blink', 'blip'], [1950, 'idle', ''], [2150, 'happy', 'happy'], [2950, 'wow', 'whoop'], [3650, 'sleepy', 'yawn'], [4300, 'love', 'love'], [4950, 'wink', 'wink']];
+function Splash({
+  sound,
+  st,
+  onDone
+}) {
+  const need = false,
+    pl = useRef(false),
+    ctx = useRef(null),
+    [go, setGo] = useState(!need),
+    [ex, setEx] = useState(need ? 'blink' : 'idle'),
+    [n, setN] = useState(0);
+  const ac = () => {
+    try {
+      ctx.current = ctx.current || new (window.AudioContext || window.webkitAudioContext)();
+      ctx.current.resume();
+    } catch (e) {}
+    return ctx.current;
+  };
+  useEffect(() => {
+    if (!go) return;
+    const ts = SEQ.map(([ms, e, sn]) => setTimeout(() => {
+      setEx(e);
+      if (sound && sn) {
+        const c = ac();
+        if (c && c.state === 'running') {
+          pl.current = true;
+          tone(c, SND[sn] ? sn : 'blip');
+        }
+      }
+    }, ms));
+    const iv = setInterval(() => setN(x => Math.min(8, x + 1)), 650);
+    ts.push(setTimeout(onDone, 5900));
+    if (sound) ac();
+    const g = () => {
+      const c = ac();
+      if (c && !pl.current) c.resume().then(() => {
+        if (!pl.current) {
+          pl.current = true;
+          tone(c, 'happy');
+        }
+      });
+    };
+    window.addEventListener('pointerdown', g, {
+      once: true
+    });
+    window.addEventListener('keydown', g, {
+      once: true
+    });
+    return () => {
+      window.removeEventListener('pointerdown', g);
+      window.removeEventListener('keydown', g);
+      ts.forEach(clearTimeout);
+      clearInterval(iv);
+    };
+  }, [go]);
+  return /*#__PURE__*/React.createElement("div", {
+    className: 'splash' + (go ? ' run' : ''),
+    style: {
+      '--eye': st.eyeFollow ? 'var(--pop)' : '#2ee6ff'
+    },
+    onPointerDown: () => {
+      ac();
+      setGo(true);
+    },
+    role: "status",
+    "aria-label": "Desk Buddy is waking up"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "bot"
+  }, /*#__PURE__*/React.createElement("i", {
+    className: "ant"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: 'eyes ' + ex
+  }, [0, 1].map(i => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    className: 'eye' + (i ? ' r' : '')
+  }, /*#__PURE__*/React.createElement("i", {
+    className: "lid"
+  }), /*#__PURE__*/React.createElement("i", {
+    className: "cheek"
+  })))), /*#__PURE__*/React.createElement("div", {
+    className: "mouth"
+  }, Array.from({
+    length: 8
+  }, (_, i) => /*#__PURE__*/React.createElement("i", {
+    key: i,
+    className: i < n ? 'on' : ''
+  })))), /*#__PURE__*/React.createElement("b", null, go ? 'Waking up…' : 'Tap to wake'));
+}
+const FAQ = [[/charg|batter|power/, 'Charge it through the USB-C board. The battery connects to B+ and B-, and the slide switch sits on OUT+.'], [/wifi|wi-fi|hotspot/, 'The ESP32 joins 2.4 GHz Wi-Fi only. On iPhone, turn on Maximize Compatibility in Personal Hotspot.'], [/ble|bluetooth|pair/, 'Bluetooth is used for app control. In Tracker mode it only advertises, so use USB or Wi-Fi then.'], [/flash|update|ota|firmware/, 'Flash the first time over USB, then use the Flash tab for Wi-Fi updates. The board keeps your previous version. Hold button 1 while powering on to go back to it.'], [/oled|screen|display/, 'The LCD uses SPI. Run Screen sweep and SD & touch test in Sandbox to check it.'], [/sandbox|test/, 'Sandbox runs temporary tests in a safe slot. Stopping restores your normal firmware.']];
+const faq = q => {
+  const m = FAQ.find(([r]) => r.test(q.toLowerCase()));
+  return m ? m[1] : 'Offline I only know basic Desk Buddy questions: power, Wi-Fi, Bluetooth, updates, screen and sandbox. Add your assistant address and token for anything else.';
+};
+function FilesTab({
+  s,
+  send,
+  log
+}) {
+  const [sd, setSd] = useState('unknown'),
+    [files, setFiles] = useState([]);
+  const kind = n => /\.(mp3|wav|ogg|flac|m4a)$/i.test(n) ? 'Music' : /\.bin$/i.test(n) ? 'Firmware' : 'Script';
+  const fmt = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+  const used = files.filter(f => f.done && f.kind === 'Music').reduce((a, f) => a + f.size, 0),
+    total = 32 * 1024 * 1024 * 1024;
+  const check = async () => {
+    setSd('checking');
+    log('Checking SD card…');
+    await wait(700);
+    setSd('ok');
+    log('SD card ready (demo, 32 GB)');
+    send({
+      cmd: 'sd',
+      op: 'status'
+    });
+  };
+  const put = async f => {
+    send({
+      cmd: 'file',
+      op: 'put',
+      path: '/' + f.kind.toLowerCase() + '/' + f.name,
+      size: f.size
+    });
+    for (let i = 1; i <= 10; i++) {
+      await wait(120);
+      setFiles(x => x.map(y => y.id === f.id ? {
+        ...y,
+        p: i * 10,
+        done: i === 10
+      } : y));
+    }
+  };
+  const add = e => {
+    const fs = [...e.target.files].map(f => ({
+      id: Math.random().toString(36).slice(2),
+      name: f.name,
+      size: f.size,
+      kind: kind(f.name),
+      p: 0,
+      done: false,
+      url: kind(f.name) === 'Music' ? URL.createObjectURL(f) : null
+    }));
+    e.target.value = '';
+    setFiles(x => [...x, ...fs]);
+    fs.forEach(put);
+  };
+  const del = f => {
+    send({
+      cmd: 'file',
+      op: 'rm',
+      path: '/' + f.kind.toLowerCase() + '/' + f.name
+    });
+    setFiles(x => x.filter(y => y.id !== f.id));
+  };
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "row sp"
+  }, /*#__PURE__*/React.createElement("b", null, "SD card"), /*#__PURE__*/React.createElement("span", {
+    className: "chip"
+  }, /*#__PURE__*/React.createElement("i", {
+    className: 'dot ' + (sd === 'ok' ? 'ok' : sd === 'checking' ? 'try' : '')
+  }), sd === 'ok' ? 'Ready (demo)' : sd === 'checking' ? 'Checking…' : 'Not checked')), /*#__PURE__*/React.createElement(Bar, {
+    v: Math.min(100, used / total * 100),
+    c: "var(--ok)"
+  }), /*#__PURE__*/React.createElement("p", null, fmt(used), " used of 32 GB. This is the SD slot on the back of your LCD module. It stays a demo until the board is connected."), /*#__PURE__*/React.createElement("button", {
+    style: {
+      marginTop: 6
+    },
+    onClick: check
+  }, "Check SD card")), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Add to device"), /*#__PURE__*/React.createElement("p", null, "Music (.mp3 .wav), scripts for the Sandbox, or firmware (.bin). Scripts are stored on the SD card. A firmware (.bin) on the SD card can update the device: it installs into the board’s spare slot and your previous version stays there as a backup."), /*#__PURE__*/React.createElement("label", {
+    className: "btn pri",
+    style: {
+      display: 'inline-block',
+      marginTop: 8
+    }
+  }, "Choose files", /*#__PURE__*/React.createElement("input", {
+    type: "file",
+    multiple: true,
+    accept: ".mp3,.wav,.ogg,.flac,.m4a,.bin,.txt,.json,.lua,.py,.js",
+    hidden: true,
+    onChange: add
+  }))), ['Music', 'Script', 'Firmware'].map(k => {
+    const L2 = files.filter(f => f.kind === k);
+    return L2.length ? /*#__PURE__*/React.createElement("div", {
+      className: "card",
+      key: k
+    }, /*#__PURE__*/React.createElement("b", null, k), L2.map(f => /*#__PURE__*/React.createElement("div", {
+      className: "step",
+      key: f.id,
+      style: {
+        display: 'block'
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "row sp"
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        wordBreak: 'break-all'
+      }
+    }, f.name), /*#__PURE__*/React.createElement("span", {
+      className: "chip"
+    }, fmt(f.size))), /*#__PURE__*/React.createElement(Bar, {
+      v: f.p,
+      c: "var(--ok)"
+    }), f.url && /*#__PURE__*/React.createElement("audio", {
+      controls: true,
+      src: f.url,
+      style: {
+        width: '100%',
+        height: 32
+      }
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "row sp"
+    }, /*#__PURE__*/React.createElement("p", null, f.done ? 'On device' : 'Sending…'), /*#__PURE__*/React.createElement("button", {
+      style: {
+        padding: '4px 10px',
+        fontSize: 12
+      },
+      onClick: () => del(f)
+    }, "Remove"))))) : null;
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "How it reaches the device"), /*#__PURE__*/React.createElement("p", null, "Over Wi-Fi the board runs a tiny web page and this app sends each file to it. Over USB the same files go through the serial link, which is slower. Nothing is sent until your Desk Buddy is connected.")));
+}
+const SVC = [['Home Assistant', 'The hub. Alexa and Google Home connect through it.', ['Install Home Assistant on a Raspberry Pi, a Home Assistant Green box, or a spare PC (see home-assistant.io/installation).', 'Pick how Desk Buddy talks to it. MQTT keeps your own firmware: add the Mosquitto broker add-on, then the MQTT integration. ESPHome replaces your firmware with an ESPHome one.', 'MQTT route: have the ESP32 publish MQTT discovery messages for mode, dial and buttons. Home Assistant then lists Desk Buddy by itself.', 'ESPHome route: add the ESPHome add-on, choose New device, ESP32-S3, enter your Wi-Fi, then describe the OLED, buttons and dial in its YAML.', 'Open Settings, Devices and services, accept the discovered Desk Buddy and add it to a dashboard.']], ['Alexa', 'Voice control, through Home Assistant.', ['Finish the Home Assistant steps first.', 'Easiest route: Home Assistant Cloud (a paid service by Nabu Casa). In Home Assistant open Settings, Home Assistant Cloud, sign in and switch on Alexa.', 'In the Alexa app open More, Skills & Games, search “Home Assistant Smart Home Skill”, enable it and sign in.', 'Say “Alexa, discover devices”, then choose which Desk Buddy items to share in Home Assistant’s Alexa settings.', 'Free route: build your own Alexa Smart Home skill with an AWS Lambda function. It works but takes much longer.']], ['Google Home', 'Voice control, through Home Assistant.', ['Finish the Home Assistant steps first.', 'Easiest route: Home Assistant Cloud. Open Settings, Home Assistant Cloud and switch on Google Assistant.', 'In the Google Home app tap +, Set up device, Works with Google, then search “Home Assistant” and sign in.', 'Choose which Desk Buddy items to share. If they don’t appear, say “Hey Google, sync my devices”.', 'Later option: Matter, which Alexa and Google both support. The ESP32-S3 can run it, but it’s a bigger project.']]];
+function IndoorTab() {
+  return /*#__PURE__*/React.createElement("div", null, SVC.map(([n, d, stp]) => /*#__PURE__*/React.createElement("div", {
+    className: "card",
+    key: n
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "row sp"
+  }, /*#__PURE__*/React.createElement("b", null, n), /*#__PURE__*/React.createElement("span", {
+    className: "chip"
+  }, /*#__PURE__*/React.createElement("i", {
+    className: "dot"
+  }), "Not linked")), /*#__PURE__*/React.createElement("p", null, d), /*#__PURE__*/React.createElement("details", null, /*#__PURE__*/React.createElement("summary", null, "Step by step"), /*#__PURE__*/React.createElement("ol", null, stp.map((x, i) => /*#__PURE__*/React.createElement("li", {
+    key: i
+  }, x)))))), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "What Desk Buddy shares"), /*#__PURE__*/React.createElement("p", null, "Mode, the dial, 4 buttons and 2 touch screws. Battery level can join later.")));
+}
+function TrackerTab({
+  s,
+  send
+}) {
+  const on = s.mode === 'tracker',
+    [net, setNet] = useState('apple');
+  const S = {
+    apple: ['On a Mac, install OpenHaystack and create an accessory to get its key.', 'Flash the OpenHaystack ESP32 firmware with that key into the Tracker slot.', 'Start tracker mode here. Locations appear in OpenHaystack on the Mac after about an hour.', 'Return to normal control with the button above, or press button 1 on the device.'],
+    google: ['On a computer with Chrome and Python, download GoogleFindMyTools from GitHub (leonboe1).', 'Sign in with your Google account. If “Find your offline devices” is missing on your Android phone, turn it on in Find My Device settings first.', 'Run main.py and press r to register a new tracker. It gives you the key and on-screen steps.', 'Flash the ESP32 firmware from the project’s ESP32Firmware folder into the Tracker slot.', 'Start tracker mode here. Check locations with the same tool.']
+  }[net];
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "row sp"
+  }, /*#__PURE__*/React.createElement("b", null, "Find My beacon"), /*#__PURE__*/React.createElement("span", {
+    className: "chip"
+  }, /*#__PURE__*/React.createElement("i", {
+    className: 'dot ' + (on ? 'ok' : '')
+  }), on ? 'Broadcasting' : 'Off')), /*#__PURE__*/React.createElement("p", null, "Tracker mode only advertises, so Bluetooth app control pauses. Control continues over USB or Wi-Fi."), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: on ? '' : 'pri',
+    onClick: () => send({
+      cmd: 'mode',
+      v: on ? 'idle' : 'tracker'
+    })
+  }, on ? 'Stop tracking' : 'Start tracker mode'))), /*#__PURE__*/React.createElement("div", {
+    className: "seg"
+  }, [['apple', 'Apple Find My'], ['google', 'Google Find Hub']].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: net === k ? 'act' : '',
+    onClick: () => setNet(k)
+  }, l))), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Setup steps"), S.map((t, i) => /*#__PURE__*/React.createElement("div", {
+    className: "step",
+    key: i
+  }, /*#__PURE__*/React.createElement("b", null, i + 1), /*#__PURE__*/React.createElement("span", null, t))), /*#__PURE__*/React.createElement("p", null, net === 'apple' ? 'Needs a Mac for keys and map. Locations update slowly, and the battery drains faster while advertising.' : 'Unofficial and experimental. Custom tags may not show in Google’s own Find Hub app and may need re-registering, so use the project’s tool to see locations.')));
+}
+function ServicesCard({
+  send
+}) {
+  const [f, setF] = useState({
+      ssid: '',
+      pass: '',
+      gkey: '',
+      gmod: '',
+      mhost: '',
+      muser: '',
+      mpass: '',
+      hurl: '',
+      htok: '',
+      b3: '',
+      tkey: ''
+    }),
+    [m, setM] = useState('');
+  const I = (k, ph, t) => /*#__PURE__*/React.createElement("input", {
+    type: t || 'text',
+    placeholder: ph,
+    value: f[k],
+    onChange: e => setF(x => ({
+      ...x,
+      [k]: e.target.value
+    })),
+    "aria-label": ph,
+    style: {
+      marginTop: 6
+    }
+  });
+  const go = (l, ...o) => {
+    o.forEach(send);
+    setM(l + ' sent. This app does not keep the keys.');
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Connect services"), /*#__PURE__*/React.createElement("p", null, "Sent to your device over USB. The device keeps them in its own memory."), /*#__PURE__*/React.createElement("p", {
+    style: {
+      marginTop: 10
+    }
+  }, /*#__PURE__*/React.createElement("b", null, "Wi-Fi")), I('ssid', 'Wi-Fi name'), I('pass', 'Wi-Fi password', 'password'), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    style: {
+      marginTop: 8
+    },
+    onClick: () => go('Wi-Fi', {
+      cmd: 'wifi',
+      ssid: f.ssid,
+      pass: f.pass
+    })
+  }, "Send Wi-Fi"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      marginTop: 14
+    }
+  }, /*#__PURE__*/React.createElement("b", null, "Gemini assistant")), I('gkey', 'Gemini API key', 'password'), I('gmod', 'Model name (optional)'), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    style: {
+      marginTop: 8
+    },
+    onClick: () => go('Gemini', {
+      cmd: 'gemini',
+      key: f.gkey,
+      model: f.gmod
+    }, {
+      cmd: 'provider',
+      v: 'gemini'
+    })
+  }, "Use Gemini"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      marginTop: 14
+    }
+  }, /*#__PURE__*/React.createElement("b", null, "Home Assistant device (MQTT)")), I('mhost', 'MQTT host, for example 192.168.1.20'), I('muser', 'MQTT user'), I('mpass', 'MQTT password', 'password'), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    style: {
+      marginTop: 8
+    },
+    onClick: () => go('MQTT', {
+      cmd: 'mqtt',
+      host: f.mhost,
+      user: f.muser,
+      pass: f.mpass
+    })
+  }, "Send MQTT"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      marginTop: 14
+    }
+  }, /*#__PURE__*/React.createElement("b", null, "Home Assistant action on button 3")), I('hurl', 'Home Assistant address, http://…:8123'), I('htok', 'Long-lived token', 'password'), I('b3', 'Action, for example light.toggle|light.desk'), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    style: {
+      marginTop: 8
+    },
+    onClick: () => go('Action', {
+      cmd: 'ha',
+      url: f.hurl,
+      token: f.htok
+    }, {
+      cmd: 'b3',
+      v: f.b3
+    })
+  }, "Send action"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      marginTop: 14
+    }
+  }, /*#__PURE__*/React.createElement("b", null, "Apple Find My tracker key")), I('tkey', 'OpenHaystack key (base64)'), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    style: {
+      marginTop: 8
+    },
+    onClick: () => go('Tracker key', {
+      cmd: 'tracker',
+      key: f.tkey
+    })
+  }, "Send tracker key"), m && /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: 'var(--ink)'
+    }
+  }, m));
+}
+const DEV = 'Narendran',
+  VER = '0.4.0';
+function Egg({
+  onClose,
+  secret
+}) {
+  const bits = React.useMemo(() => Array.from({
+    length: 70
+  }, (_, i) => ({
+    l: Math.random() * 100,
+    d: Math.random() * 1.2,
+    t: 2.2 + Math.random() * 2,
+    c: ['#ff6a00', '#5df2d6', '#ff3d8b', '#3a8dff', '#ffd23f'][i % 5]
+  })), []);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "egg",
+    onClick: onClose
+  }, bits.map((b, i) => /*#__PURE__*/React.createElement("i", {
+    key: i,
+    className: "cf",
+    style: {
+      left: b.l + '%',
+      background: b.c,
+      animationDuration: b.t + 's',
+      animationDelay: b.d + 's'
+    }
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontSize: 26,
+      margin: 0
+    }
+  }, "Hello from ", DEV, "!"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: '#e6e1ff',
+      margin: '10px 24px'
+    }
+  }, secret ? 'Secret unlocked: Minecraft theme! Switch it on or off in Dev options (Settings, App).' : 'You found the secret. Thanks for using Desk Buddy.'), /*#__PURE__*/React.createElement("button", {
+    onClick: onClose
+  }, "Close")));
+}
+function DeviceSetup({
+  send,
+  dev
+}) {
+  const [f, setF] = useState({
+      ssid: '',
+      pass: '',
+      prov: 'gemini',
+      key: '',
+      model: 'gemini-2.5-flash',
+      url: '',
+      mh: '',
+      mp: '1883',
+      mu: '',
+      mpw: '',
+      tk: ''
+    }),
+    [ok, setOk] = useState('');
+  const u = k => e => setF(x => ({
+    ...x,
+    [k]: e.target.value
+  }));
+  const go = (fn, l) => {
+    fn();
+    setOk(l + ' sent. It only reaches a device connected over USB.');
+  };
+  const I = (k, ph, pw) => /*#__PURE__*/React.createElement("input", {
+    type: pw ? 'password' : 'text',
+    placeholder: ph,
+    value: f[k],
+    onChange: u(k),
+    "aria-label": ph,
+    style: {
+      marginTop: 6
+    }
+  });
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Device status"), dev ? /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "row sp",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "First-time setup"), /*#__PURE__*/React.createElement("span", {
+    className: "chip"
+  }, /*#__PURE__*/React.createElement("i", {
+    className: 'dot ' + (dev.done ? 'ok' : 'try')
+  }), dev.done ? 'Finished' : 'Not finished')), /*#__PURE__*/React.createElement("div", {
+    className: "row sp",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Setup Wi-Fi"), /*#__PURE__*/React.createElement("span", {
+    className: "chip"
+  }, /*#__PURE__*/React.createElement("i", {
+    className: 'dot ' + (dev.portal ? 'try' : 'ok')
+  }), dev.portal ? 'On' : 'Off')), /*#__PURE__*/React.createElement("div", {
+    className: "row sp",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Web setup page"), /*#__PURE__*/React.createElement("span", {
+    className: "chip"
+  }, dev.web ? 'On' : 'Off')), /*#__PURE__*/React.createElement("div", {
+    className: "row sp",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Home Wi-Fi"), /*#__PURE__*/React.createElement("span", {
+    className: "chip"
+  }, /*#__PURE__*/React.createElement("i", {
+    className: 'dot ' + (dev.wifi ? 'ok' : '')
+  }), dev.wifi ? 'Connected' : 'Not connected')), (!dev.done || dev.portal) && /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    style: {
+      marginTop: 10
+    },
+    onClick: () => go(() => send({
+      cmd: 'setupdone'
+    }), 'Finish setup')
+  }, "Finish setup and turn off the setup Wi-Fi"), /*#__PURE__*/React.createElement("p", null, "Sending your Wi-Fi from this app also finishes setup.")) : /*#__PURE__*/React.createElement("p", null, "Connect your Desk Buddy by USB to see its status here.")), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Web setup page"), /*#__PURE__*/React.createElement("p", null, "A page on the device where you set everything up from a phone or computer. A PIN on the device screen is always needed."), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    onClick: () => go(() => send({
+      cmd: 'websetup',
+      v: true
+    }), 'Turn on')
+  }, "Turn on"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => go(() => send({
+      cmd: 'websetup',
+      v: false
+    }), 'Turn off')
+  }, "Turn off"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => go(() => send({
+      cmd: 'resetsetup'
+    }), 'Reset')
+  }, "Run first-time setup again"))), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Wi-Fi"), I('ssid', 'Network name'), I('pass', 'Password', 1), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    style: {
+      marginTop: 8
+    },
+    onClick: () => go(() => send({
+      cmd: 'wifi',
+      ssid: f.ssid,
+      pass: f.pass
+    }), 'Wi-Fi')
+  }, "Send to device")), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "AI assistant"), /*#__PURE__*/React.createElement("select", {
+    value: f.prov,
+    onChange: u('prov'),
+    "aria-label": "AI provider",
+    style: {
+      marginTop: 6
+    }
+  }, /*#__PURE__*/React.createElement("option", {
+    value: "gemini"
+  }, "Gemini (Google AI Studio key)"), /*#__PURE__*/React.createElement("option", {
+    value: "openai"
+  }, "OpenAI-style (Groq, OpenRouter)"), /*#__PURE__*/React.createElement("option", {
+    value: "relay"
+  }, "My own relay")), I('key', f.prov === 'relay' ? 'Relay token (optional)' : 'API key', 1), f.prov !== 'relay' && I('model', 'Model name'), f.prov !== 'gemini' && I('url', f.prov === 'relay' ? 'Relay address' : 'Chat completions address'), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    style: {
+      marginTop: 8
+    },
+    onClick: () => go(() => {
+      if (f.prov === 'relay') {
+        send({
+          cmd: 'relay',
+          url: f.url,
+          token: f.key
+        });
+        send({
+          cmd: 'ai',
+          provider: 'relay'
+        });
+      } else send({
+        cmd: 'ai',
+        provider: f.prov,
+        key: f.key,
+        model: f.model,
+        url: f.url
+      });
+    }, 'AI settings')
+  }, "Send to device")), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Home Assistant (MQTT)"), I('mh', 'MQTT host or IP'), I('mp', 'Port'), I('mu', 'Username (optional)'), I('mpw', 'Password', 1), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    style: {
+      marginTop: 8
+    },
+    onClick: () => go(() => send({
+      cmd: 'mqtt',
+      host: f.mh,
+      port: +f.mp || 1883,
+      user: f.mu,
+      pass: f.mpw
+    }), 'MQTT settings')
+  }, "Send to device")), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Tracker key (OpenHaystack)"), I('tk', 'Advertisement key, base64', 1), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    style: {
+      marginTop: 8
+    },
+    onClick: () => go(() => send({
+      cmd: 'trackerkey',
+      v: f.tk
+    }), 'Tracker key')
+  }, "Send to device")), /*#__PURE__*/React.createElement("p", null, "Keys and passwords go straight to your device over USB. This app does not save them, and the log hides them. The device keeps them in its own memory."), ok && /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: 'var(--ink)'
+    }
+  }, ok));
+}
+function SettingsTab({
+  st,
+  setSt,
+  s,
+  replay,
+  send
+}) {
+  const [sec, setSec] = useState('app'),
+    [taps, setTaps] = useState(0),
+    [egg, setEgg] = useState(false),
+    tm = useRef(null);
+  const tap = () => {
+    const n = taps + 1;
+    setTaps(n);
+    clearTimeout(tm.current);
+    tm.current = setTimeout(() => setTaps(0), 2000);
+    if (n >= 5) {
+      setTaps(0);
+      setEgg(true);
+      if (st.sound) beep('fan');
+      setSt(x => x.eggSeen ? {
+        ...x,
+        mcUnlocked: true,
+        mcOn: true
+      } : {
+        ...x,
+        eggSeen: true
+      });
+    }
+  };
+  const [bug, setBug] = useState(''),
+    [hook, setHook] = useState(''),
+    [msg, setMsg] = useState('');
+  const rep = () => 'Desk Buddy bug report\nMode: ' + s.mode + '\nLink: ' + s.link + '\nWhat happened: ' + (bug || '(describe it)') + '\nRecent log:\n' + s.logs.slice(-8).join('\n');
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(rep());
+      setMsg('Report copied. Paste it where you track bugs.');
+    } catch (e) {
+      setMsg('Copy was blocked here. Select the text and copy it by hand.');
+    }
+  };
+  const discord = async () => {
+    if (!/^https:\/\/(discord|discordapp)\.com\/api\/webhooks\//.test(hook)) {
+      setMsg('That doesn’t look like a Discord webhook address.');
+      return;
+    }
+    try {
+      const r = await fetch(hook, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          content: rep()
+        })
+      });
+      setMsg(r.ok ? 'Sent to Discord.' : 'Discord replied with an error (' + r.status + ').');
+    } catch (e) {
+      setMsg('This preview blocks outside requests. It works once you run the file locally.');
+    }
+  };
+  const up = o => setSt(x => ({
+    ...x,
+    ...o
+  }));
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "seg",
+    style: {
+      marginTop: 0
+    }
+  }, [['app', 'App'], ['dev', 'Device']].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: sec === k ? 'act' : '',
+    onClick: () => setSec(k)
+  }, l))), sec === 'app' && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Appearance"), /*#__PURE__*/React.createElement("div", {
+    className: "seg"
+  }, [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: st.mode === k ? 'act' : '',
+    onClick: () => up({
+      mode: k
+    })
+  }, l))), /*#__PURE__*/React.createElement("p", {
+    style: {
+      marginTop: 12
+    }
+  }, "Accent color"), /*#__PURE__*/React.createElement("div", {
+    className: "row"
+  }, Object.entries(ACC).map(([n, c]) => /*#__PURE__*/React.createElement("button", {
+    key: n,
+    className: 'tt' + (st.accent === n ? ' on' : ''),
+    style: {
+      '--tc': c,
+      '--tb': blend(isDark(st) ? '#0e0a22' : '#f7f3ee', c, isDark(st) ? .12 : .18)
+    },
+    onClick: () => up({
+      accent: n
+    })
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "tp2"
+  }, /*#__PURE__*/React.createElement("i", null)), n)), /*#__PURE__*/React.createElement("label", {
+    className: 'sw cc' + (st.accent === 'Custom' ? ' on' : ''),
+    style: {
+      '--cv': st.custom
+    }
+  }, /*#__PURE__*/React.createElement(Ic, {
+    n: "drop",
+    s: 16
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "color",
+    value: st.custom,
+    "aria-label": "Custom color",
+    onChange: e => up({
+      custom: e.target.value,
+      accent: 'Custom'
+    })
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "row sp",
+    style: {
+      marginTop: 12
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Robot eyes follow accent color"), /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: st.eyeFollow,
+    onChange: e => up({
+      eyeFollow: e.target.checked
+    }),
+    "aria-label": "Eyes follow accent color"
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Language"), /*#__PURE__*/React.createElement("p", null, "Menus change now. Other screens follow later."), /*#__PURE__*/React.createElement("select", {
+    value: st.lang,
+    onChange: e => up({
+      lang: e.target.value
+    }),
+    "aria-label": "Language"
+  }, /*#__PURE__*/React.createElement("option", {
+    value: "en"
+  }, "English"), /*#__PURE__*/React.createElement("option", {
+    value: "es"
+  }, "Español"), /*#__PURE__*/React.createElement("option", {
+    value: "fr"
+  }, "Français"), /*#__PURE__*/React.createElement("option", {
+    value: "hi"
+  }, "हिन्दी"))), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "row sp"
+  }, /*#__PURE__*/React.createElement("b", null, "Sounds"), /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: st.sound,
+    onChange: e => up({
+      sound: e.target.checked
+    }),
+    "aria-label": "Sounds"
+  })), /*#__PURE__*/React.createElement("p", null, "Some phones block sound until your first touch. If that happens, the intro sound plays on your first tap."), /*#__PURE__*/React.createElement("div", {
+    className: "row sp",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Click sounds on buttons"), /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: st.clicks,
+    onChange: e => up({
+      clicks: e.target.checked
+    }),
+    "aria-label": "Click sounds"
+  })), /*#__PURE__*/React.createElement("button", {
+    style: {
+      marginTop: 8
+    },
+    onClick: replay
+  }, "Replay intro")), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Discord"), /*#__PURE__*/React.createElement("p", null, "Paste a channel webhook to send bug reports there. In Discord: channel settings, Integrations, Webhooks. Keep it private."), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    placeholder: "https://discord.com/api/webhooks/…",
+    value: hook,
+    onChange: e => setHook(e.target.value),
+    "aria-label": "Discord webhook",
+    style: {
+      marginTop: 6
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Report a bug"), /*#__PURE__*/React.createElement("textarea", {
+    placeholder: "What went wrong?",
+    value: bug,
+    onChange: e => setBug(e.target.value),
+    "aria-label": "Bug description",
+    style: {
+      marginTop: 6
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    onClick: copy
+  }, "Copy report"), /*#__PURE__*/React.createElement("button", {
+    onClick: discord
+  }, "Send to Discord")), msg && /*#__PURE__*/React.createElement("p", {
+    style: {
+      color: 'var(--ink)'
+    }
+  }, msg)), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "About"), /*#__PURE__*/React.createElement("p", null, "Desk Buddy app by ", DEV), /*#__PURE__*/React.createElement("button", {
+    className: "ver",
+    onClick: tap,
+    "aria-label": "App version"
+  }, "Version ", VER)), st.mcUnlocked && /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "row sp"
+  }, /*#__PURE__*/React.createElement("b", null, "Dev options"), /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: st.devOn,
+    onChange: e => up(e.target.checked ? {
+      devOn: true
+    } : {
+      devOn: false,
+      mcOn: false,
+      mcMusic: false
+    }),
+    "aria-label": "Developer mode"
+  })), /*#__PURE__*/React.createElement("p", null, "Developer mode is remembered on this phone. Switch it off to hide the options, then back on any time."), st.devOn && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: 'tt mctile' + (st.mcOn ? ' on' : ''),
+    onClick: () => up({
+      mcOn: !st.mcOn
+    }),
+    "aria-pressed": st.mcOn
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "blk"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "lab"
+  }, "Minecraft theme"), /*#__PURE__*/React.createElement("span", {
+    className: "st"
+  }, st.mcOn ? 'On' : 'Off'))), st.mcOn && /*#__PURE__*/React.createElement("div", {
+    className: "row sp",
+    style: {
+      marginTop: 10
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Menu music"), /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: st.mcMusic,
+    onChange: e => up({
+      mcMusic: e.target.checked
+    }),
+    "aria-label": "Menu music"
+  }))))), sec === 'dev' && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Device screen eyes"), /*#__PURE__*/React.createElement("p", null, "Sends the eye color to your Desk Buddy. Needs the demo device or USB connected."), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      marginTop: 6
+    }
+  }, Object.entries(ACC).map(([n, c]) => /*#__PURE__*/React.createElement("button", {
+    key: n,
+    "aria-label": 'Eyes ' + n,
+    className: 'sw' + (st.devEye === c ? ' on' : ''),
+    style: {
+      background: c
+    },
+    onClick: () => {
+      up({
+        devEye: c
+      });
+      send({
+        cmd: 'eyecolor',
+        v: c
+      });
+    }
+  })), /*#__PURE__*/React.createElement("label", {
+    className: "sw cc",
+    style: {
+      '--cv': st.devEye || '#ff6a00'
+    }
+  }, /*#__PURE__*/React.createElement(Ic, {
+    n: "drop",
+    s: 16
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "color",
+    value: st.devEye || '#ff6a00',
+    "aria-label": "Custom eye color",
+    onChange: e => {
+      up({
+        devEye: e.target.value
+      });
+      send({
+        cmd: 'eyecolor',
+        v: e.target.value
+      });
+    }
+  })))), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Device color"), /*#__PURE__*/React.createElement("p", null, "Body color. Repaints the 3D Desk Buddy."), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      marginTop: 6
+    }
+  }, Object.entries(SHELL).map(([n, c]) => /*#__PURE__*/React.createElement("button", {
+    key: n,
+    "aria-label": n,
+    className: 'sw' + (st.shell === c ? ' on' : ''),
+    style: {
+      background: c
+    },
+    onClick: () => up({
+      shell: c
+    })
+  })), /*#__PURE__*/React.createElement("label", {
+    className: "sw cc",
+    style: {
+      '--cv': st.shell
+    }
+  }, /*#__PURE__*/React.createElement(Ic, {
+    n: "drop",
+    s: 16
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "color",
+    value: st.shell,
+    "aria-label": "Custom device color",
+    onChange: e => up({
+      shell: e.target.value
+    })
+  }))), /*#__PURE__*/React.createElement("p", {
+    style: {
+      marginTop: 10
+    }
+  }, "Bumpers and trim"), /*#__PURE__*/React.createElement("div", {
+    className: "row"
+  }, Object.entries(BUMP).map(([n, c]) => /*#__PURE__*/React.createElement("button", {
+    key: n,
+    "aria-label": 'Trim ' + n,
+    className: 'sw' + (st.bump === c ? ' on' : ''),
+    style: {
+      background: c
+    },
+    onClick: () => up({
+      bump: c
+    })
+  })), /*#__PURE__*/React.createElement("label", {
+    className: "sw cc",
+    style: {
+      '--cv': st.bump
+    }
+  }, /*#__PURE__*/React.createElement(Ic, {
+    n: "drop",
+    s: 16
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "color",
+    value: st.bump,
+    "aria-label": "Custom trim color",
+    onChange: e => up({
+      bump: e.target.value
+    })
+  })))), /*#__PURE__*/React.createElement(ServicesCard, {
+    send: send
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("b", null, "Sync to device"), /*#__PURE__*/React.createElement("p", null, "Sends body, trim and eye colors to your Desk Buddy when it is connected."), /*#__PURE__*/React.createElement("button", {
+    className: "pri",
+    style: {
+      marginTop: 6
+    },
+    onClick: () => send({
+      cmd: 'theme',
+      shell: st.shell,
+      bump: st.bump,
+      eye: st.devEye || '#ff6a00'
+    })
+  }, "Send to device")), /*#__PURE__*/React.createElement(DeviceSetup, {
+    send: send,
+    dev: s.dev
+  })), egg && /*#__PURE__*/React.createElement(Egg, {
+    secret: st.mcUnlocked,
+    onClose: () => setEgg(false)
+  }));
+}
+const NAV = [['ai', 'chat', AssistantTab], ['net', 'wifi', NetworkTab], ['home', 'home', HomeTab], ['trk', 'pin', TrackerTab], ['more', 'grid', MoreTab]];
+function App() {
+  const [tab, setTab] = useState('home'),
+    [intro, setIntro] = useState(true);
+  const LS = 'deskbuddy.settings.v1';
+  const [st, setSt] = useState(() => {
+    const d = {
+      lang: 'en',
+      mode: 'auto',
+      accent: 'Orange',
+      sound: true,
+      eyeFollow: true,
+      custom: '#9b6bff',
+      shell: '#ff5a0a',
+      bump: '#121316',
+      devEye: null,
+      clicks: false,
+      tapWake: true,
+      eggSeen: false,
+      mcUnlocked: false,
+      mcOn: false,
+      mcSfx: true,
+      mcMusic: false,
+      devOn: true
+    };
+    try {
+      return {
+        ...d,
+        ...JSON.parse(localStorage.getItem(LS) || '{}')
+      };
+    } catch (e) {
+      return d;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(LS, JSON.stringify(st));
+    } catch (e) {}
+  }, [st]);
+  useEffect(() => {
+    let d = st.mode === 'dark';
+    if (st.mode === 'auto') {
+      try {
+        d = matchMedia('(prefers-color-scheme: dark)').matches;
+      } catch (e) {}
+    }
+    const r = document.documentElement,
+      c = st.accent === 'Custom' ? st.custom : ACC[st.accent];
+    r.dataset.theme = d ? 'dark' : 'light';
+    r.dataset.mc = st.mcOn ? '1' : '0';
+    r.style.setProperty('--pop', c);
+    r.style.setProperty('--glow', c + '55');
+    r.style.setProperty('--dots', c + '40');
+    if (st.mcOn) r.style.removeProperty('--mat');else r.style.setProperty('--mat', blend(d ? '#0e0a22' : '#f7f3ee', c, d ? .12 : .18));
+    {
+      const h = c.replace('#', '');
+      const L = (.299 * parseInt(h.slice(0, 2), 16) + .587 * parseInt(h.slice(2, 4), 16) + .114 * parseInt(h.slice(4, 6), 16)) / 255;
+      r.style.setProperty('--onpop', L > .62 ? '#1a1230' : '#fff');
+    }
+  }, [st]);
+  const [s, setS] = useState({
+    mode: 'idle',
+    btn: [0, 0, 0, 0],
+    touch: [0, 0],
+    pot: 40,
+    routine: null,
+    net: {
+      wifi: 'off',
+      ts: 'off',
+      ble: 'off'
+    },
+    logs: [],
+    link: 'none'
+  });
+  const port = useRef(null),
+    T = L[st.lang];
+  useEffect(() => {
+    musicOn(st.mcOn && st.mcMusic);
+    return () => musicOn(false);
+  }, [st.mcOn, st.mcMusic]);
+  const log = t => setS(x => ({
+    ...x,
+    logs: [...x.logs.slice(-30), t]
+  }));
+  const set = {
+    btn: (i, v) => setS(x => ({
+      ...x,
+      btn: x.btn.map((b, j) => j === i ? +v : b)
+    })),
+    touch: (i, v) => setS(x => ({
+      ...x,
+      touch: x.touch.map((b, j) => j === i ? +v : b)
+    })),
+    pot: v => setS(x => ({
+      ...x,
+      pot: v
+    }))
+  };
+  const tr = useRef(null),
+    [cerr, setCerr] = useState(''),
+    retry = useRef(0),
+    autoRef = useRef(null);
+  const KEY = 'deskbuddy.conn.v1';
+  const readSaved = () => {
+    try {
+      return JSON.parse(localStorage.getItem(KEY) || 'null');
+    } catch (e) {
+      return null;
+    }
+  };
+  const [conn, setConn] = useState(() => {
+    const sv = readSaved() || {};
+    return {
+      addr: sv.addr || 'deskbuddy.local',
+      pin: sv.pin || '',
+      remember: sv.remember !== false
+    };
+  });
+  const cref = useRef(conn);
+  cref.current = conn;
+  const save = (kind, bleId) => {
+    const c = cref.current,
+      old = readSaved() || {};
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        kind,
+        addr: c.addr,
+        pin: c.remember ? c.pin : '',
+        remember: c.remember,
+        bleId: bleId || old.bleId
+      }));
+    } catch (e) {}
+  };
+  const forget = async () => {
+    try {
+      localStorage.removeItem(KEY);
+    } catch (e) {}
+    retry.current = 99;
+    if (tr.current) {
+      try {
+        await tr.current.close();
+      } catch (e) {}
+      tr.current = null;
+    }
+    setS(x => ({
+      ...x,
+      link: 'none',
+      dev: undefined
+    }));
+    setConn(c => ({
+      ...c,
+      pin: ''
+    }));
+    setCerr('Forgotten. Connect again to remember a device.');
+  };
+  const NUS = '6e400001-b5a3-f393-e0a9-e50e24dcca9e',
+    NRX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e',
+    NTX = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+  const bindOk = id => {
+    const sv = readSaved();
+    if (!sv || sv.remember === false) return true;
+    if (sv.devId && sv.devId !== id) {
+      const t = tr.current;
+      tr.current = null;
+      retry.current = 99;
+      try {
+        t && t.close();
+      } catch (e) {}
+      setS(x => ({
+        ...x,
+        link: 'none',
+        dev: undefined
+      }));
+      setCerr('That is a different Desk Buddy (' + String(id).slice(-6) + '). Press Forget this device to switch to it.');
+      return false;
+    }
+    if (!sv.devId) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({
+          ...sv,
+          devId: id
+        }));
+      } catch (e) {}
+    }
+    return true;
+  };
+  const onLine = ln => {
+    let o = null;
+    try {
+      o = JSON.parse(ln);
+    } catch (e) {}
+    if (o && o.answer !== undefined) {
+      setS(x => ({
+        ...x,
+        answer: {
+          t: String(o.answer),
+          id: Date.now()
+        }
+      }));
+    } else if (o && o.state) {
+      if (o.state.id && !bindOk(o.state.id)) return;
+      setS(x => ({
+        ...x,
+        mode: o.state.mode || x.mode,
+        btn: o.state.btn || x.btn,
+        pot: o.state.pot != null ? o.state.pot : x.pot,
+        dev: o.state
+      }));
+    } else if (ln.trim()) log('← ' + ln);
+  };
+  const lineSplit = () => {
+    let b = '';
+    return c => {
+      b += c;
+      let i;
+      while ((i = b.indexOf('\n')) >= 0) {
+        onLine(b.slice(0, i));
+        b = b.slice(i + 1);
+      }
+    };
+  };
+  const send = async o => {
+    const line = JSON.stringify(o),
+      safe = {
+        ...o
+      };
+    ['key', 'pass', 'token', 'pin'].forEach(k => {
+      if (safe[k]) safe[k] = '•••';
+    });
+    if (o.cmd === 'trackerkey') safe.v = '•••';
+    log('→ ' + JSON.stringify(safe));
+    if (tr.current) {
+      try {
+        await tr.current.write(line);
+      } catch (e) {
+        log('! ' + e.message);
+      }
+    }
+    setS(x => ({
+      ...x,
+      mode: o.cmd === 'mode' ? o.v : x.mode,
+      routine: o.cmd === 'sandbox' ? o.v : x.routine
+    }));
+  };
+  const lost = kind => {
+    if (tr.current && tr.current.kind === kind) {
+      tr.current = null;
+      setS(x => ({
+        ...x,
+        link: 'none',
+        dev: undefined
+      }));
+      setCerr('Connection lost.');
+      if (cref.current.remember && retry.current < 6) {
+        retry.current++;
+        setCerr('Connection lost. Trying to reconnect…');
+        setTimeout(() => autoRef.current && autoRef.current(), 4000);
+      }
+    }
+  };
+  const finish = (kind, t) => {
+    tr.current = t;
+    setCerr('');
+    retry.current = 0;
+    setS(x => ({
+      ...x,
+      link: kind,
+      dev: undefined
+    }));
+    log({
+      usb: 'USB',
+      ble: 'Bluetooth',
+      wifi: 'Wi-Fi'
+    }[kind] + ' connected');
+  };
+  const serialOpen = async p => {
+    await p.open({
+      baudRate: 115200
+    });
+    const w = p.writable.getWriter(),
+      push = lineSplit(),
+      dec = new TextDecoder();
+    (async () => {
+      const r = p.readable.getReader();
+      try {
+        for (;;) {
+          const {
+            value,
+            done
+          } = await r.read();
+          if (done) break;
+          push(dec.decode(value));
+        }
+      } catch (e) {}
+      lost('usb');
+    })();
+    finish('usb', {
+      kind: 'usb',
+      write: l => w.write(new TextEncoder().encode(l + '\n')),
+      close: async () => {
+        try {
+          w.releaseLock();
+          await p.close();
+        } catch (e) {}
+      }
+    });
+    save('usb');
+    send({
+      cmd: 'hello'
+    });
+  };
+  const bleOpen = async (d, pin) => {
+    const srv = await d.gatt.connect(),
+      svc = await srv.getPrimaryService(NUS),
+      rx = await svc.getCharacteristic(NRX),
+      tx = await svc.getCharacteristic(NTX);
+    const push = lineSplit(),
+      dec = new TextDecoder();
+    await tx.startNotifications();
+    tx.addEventListener('characteristicvaluechanged', e => push(dec.decode(e.target.value)));
+    d.addEventListener('gattserverdisconnected', () => lost('ble'));
+    const wr = async l => {
+      const b = new TextEncoder().encode(l + '\n');
+      for (let i = 0; i < b.length; i += 100) {
+        await rx.writeValue(b.slice(i, i + 100));
+      }
+      await new Promise(r => setTimeout(r, 80));
+    };
+    finish('ble', {
+      kind: 'ble',
+      write: wr,
+      close: async () => {
+        try {
+          d.gatt.disconnect();
+        } catch (e) {}
+      }
+    });
+    save('ble', d.id);
+    await wr(JSON.stringify({
+      cmd: 'auth',
+      pin
+    }));
+    await wr(JSON.stringify({
+      cmd: 'hello'
+    }));
+  };
+  const wifiOpen = async (addr, pin, quick) => {
+    const base = (/^https?:/.test(addr) ? addr : 'http://' + addr).replace(/\/$/, '');
+    const H = {
+      'X-Pin': pin,
+      'Content-Type': 'application/json'
+    };
+    const ctl = new AbortController(),
+      to = setTimeout(() => ctl.abort(), quick ? 3500 : 8000);
+    let r0;
+    try {
+      r0 = await fetch(base + '/api/state', {
+        headers: H,
+        signal: ctl.signal
+      });
+    } finally {
+      clearTimeout(to);
+    }
+    if (r0.status === 403) throw new Error('Wrong PIN, or locked for a minute after 5 wrong tries.');
+    if (!r0.ok) throw new Error('The device answered with an error (' + r0.status + ').');
+    let alive = true;
+    const poll = async () => {
+      if (!alive) return;
+      try {
+        const r = await fetch(base + '/api/state', {
+          headers: H
+        });
+        if (!r.ok) throw 0;
+        onLine(await r.text());
+      } catch (e) {
+        alive = false;
+        lost('wifi');
+        return;
+      }
+      setTimeout(poll, 700);
+    };
+    finish('wifi', {
+      kind: 'wifi',
+      write: async l => {
+        const r = await fetch(base + '/api/cmd', {
+          method: 'POST',
+          headers: H,
+          body: l
+        });
+        onLine(await r.text());
+      },
+      close: async () => {
+        alive = false;
+      }
+    });
+    save('wifi');
+    onLine(await r0.text());
+    setTimeout(poll, 700);
+  };
+  const connect = async kind => {
+    setCerr('');
+    retry.current = 0;
+    try {
+      if (tr.current) {
+        try {
+          await tr.current.close();
+        } catch (e) {}
+        tr.current = null;
+      }
+      if (kind === 'demo') {
+        setS(x => ({
+          ...x,
+          link: 'demo',
+          dev: undefined
+        }));
+        log('Demo device connected');
+        return;
+      }
+      if (kind === 'usb') {
+        if (!navigator.serial) throw new Error('USB is not available in this window. Use the Desk Buddy Windows app, or Chrome or Edge.');
+        await serialOpen(await navigator.serial.requestPort());
+        return;
+      }
+      if (kind === 'ble') {
+        if (!navigator.bluetooth) throw new Error('Bluetooth is not available in this window. Use the Desk Buddy Windows app, or Chrome or Edge.');
+        if (!conn.pin) throw new Error('Enter the device PIN first. Press button 3 on the device, or read it in the Serial Monitor.');
+        const d = await navigator.bluetooth.requestDevice({
+          filters: [{
+            services: [NUS]
+          }, {
+            namePrefix: 'DeskBuddy'
+          }],
+          optionalServices: [NUS]
+        });
+        await bleOpen(d, conn.pin);
+        return;
+      }
+      if (kind === 'wifi') {
+        if (!conn.pin) throw new Error('Enter the device PIN first. Press button 3 on the device, or read it in the Serial Monitor.');
+        await wifiOpen(conn.addr, conn.pin);
+        return;
+      }
+    } catch (e) {
+      const m = e && e.message ? e.message : String(e);
+      setCerr(e && (e.name === 'TypeError' || e.name === 'AbortError') ? 'Could not reach the device. Check the address, that this device is on the same Wi-Fi, and that this page is allowed to use plain http addresses (the Windows app is).' : m);
+      log('! ' + m);
+    }
+  };
+  autoRef.current = async () => {
+    // reconnect to the device used last time, without asking
+    if (tr.current) return;
+    const sv = readSaved();
+    if (!sv || sv.remember === false) return;
+    const order = [sv.kind, 'usb', 'wifi', 'ble'].filter((k, i, a) => k && a.indexOf(k) === i);
+    for (const k of order) {
+      try {
+        if (k === 'usb' && navigator.serial) {
+          const ps = await navigator.serial.getPorts();
+          const p = ps.find(x => {
+            const i = x.getInfo();
+            return i && i.usbVendorId === 0x303A;
+          }) || ps[0];
+          if (p) {
+            await serialOpen(p);
+            return;
+          }
+        }
+        if (k === 'wifi' && sv.pin) {
+          for (const ad of [sv.addr, 'deskbuddy.local'].filter((x, i, arr) => x && arr.indexOf(x) === i)) {
+            try {
+              await wifiOpen(ad, sv.pin, true);
+              return;
+            } catch (e) {}
+          }
+        }
+        if (k === 'ble' && sv.pin && navigator.bluetooth && navigator.bluetooth.getDevices) {
+          const ds = await navigator.bluetooth.getDevices();
+          const d = ds.find(x => x.id === sv.bleId) || ds.find(x => /DeskBuddy/i.test(x.name || ''));
+          if (d) {
+            await bleOpen(d, sv.pin);
+            return;
+          }
+        }
+      } catch (e) {}
+    }
+    setCerr('');
+  };
+  useEffect(() => {
+    autoRef.current && autoRef.current();
+  }, []);
+  const Cur = tab === 'set' ? SettingsTab : NAV.find(n => n[0] === tab)[2];
+  const link = s.link === 'none' ? ['No device', ''] : s.link === 'demo' ? ['Demo', 'ok'] : [{
+    usb: 'USB',
+    ble: 'Bluetooth',
+    wifi: 'Wi-Fi'
+  }[s.link] || 'USB', 'ok'];
+  const dark = document.documentElement.dataset.theme === 'dark';
+  return /*#__PURE__*/React.createElement("div", null, intro && /*#__PURE__*/React.createElement(Splash, {
+    sound: st.sound,
+    st: st,
+    onDone: () => setIntro(false)
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "top"
+  }, /*#__PURE__*/React.createElement("h1", null, tab === 'set' ? T.set : 'Desk Buddy'), /*#__PURE__*/React.createElement("div", {
+    className: "row"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "chip"
+  }, /*#__PURE__*/React.createElement("i", {
+    className: 'dot ' + link[1]
+  }), link[0]), /*#__PURE__*/React.createElement("button", {
+    "aria-label": "Switch light or dark",
+    style: {
+      padding: 8,
+      borderRadius: 99
+    },
+    onClick: () => setSt(x => ({
+      ...x,
+      mode: dark ? 'light' : 'dark'
+    }))
+  }, /*#__PURE__*/React.createElement(Ic, {
+    n: dark ? 'sun' : 'moon',
+    s: 18
+  })), /*#__PURE__*/React.createElement("button", {
+    "aria-label": T.set,
+    style: {
+      padding: 8,
+      borderRadius: 99
+    },
+    onClick: () => setTab('set')
+  }, /*#__PURE__*/React.createElement(Ic, {
+    n: "sliders",
+    s: 18
+  })))), /*#__PURE__*/React.createElement(Cur, {
+    s: s,
+    set: set,
+    send: send,
+    connect: connect,
+    conn: conn,
+    setConn: setConn,
+    cerr: cerr,
+    forget: forget,
+    log: log,
+    go: setTab,
+    st: st,
+    setSt: setSt,
+    replay: () => setIntro(true),
+    setNet: n => setS(x => ({
+      ...x,
+      net: n
+    }))
+  }), /*#__PURE__*/React.createElement("nav", {
+    className: "nav",
+    "aria-label": "Sections"
+  }, NAV.map(([id, ic]) => /*#__PURE__*/React.createElement("button", {
+    key: id,
+    className: (tab === id ? 'act ' : '') + (id === 'home' ? 'mid' : ''),
+    "aria-label": T[id],
+    onClick: () => setTab(id)
+  }, /*#__PURE__*/React.createElement(Ic, {
+    n: ic,
+    s: id === 'home' ? 26 : 22
+  }), id !== 'home' && T[id]))));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));</script><script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(function(){});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});</script></body></html>
