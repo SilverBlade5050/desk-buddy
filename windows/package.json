@@ -1,0 +1,32 @@
+{
+  "name": "desk-buddy",
+  "version": "1.0.0",
+  "description": "Desk Buddy companion app",
+  "author": "Narendran",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.deskbuddy.app",
+    "productName": "Desk Buddy",
+    "files": [
+      "main.js",
+      "app/**"
+    ],
+    "artifactName": "Desk-Buddy-Setup-${version}.${ext}",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
