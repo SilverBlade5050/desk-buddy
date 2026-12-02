@@ -21,3 +21,5 @@ Settings, the remembered device and your choices stay on the phone. Clearing the
 
 ## Updating
 Edit `index.html` on GitHub (pencil icon), then open `sw.js` and raise the number in `deskbuddy-v3` (for example to `v4`). Commit. Phones refresh the next time they are online.
+Copyright (c) 2026 SilverBlade5050. All Rights Reserved
+This code is publicly visible for viewing only. You may not copy, modify, distribute, or use this code without explicit written permission from the author.
